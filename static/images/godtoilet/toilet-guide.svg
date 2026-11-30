@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
+  <title id="title">변기신 변기 증상 위치 안내</title>
+  <desc id="desc">변기 물탱크는 1번, 변기 안쪽은 2번, 바닥 연결부는 3번으로 표시한 개념도입니다. 실제 제품마다 구조는 다릅니다.</desc>
+  <rect width="720" height="520" rx="30" fill="#edf5ff"/>
+  <circle cx="355" cy="256" r="190" fill="#dceaff"/>
+  <path d="M100 442h520" stroke="#c0d4ef" stroke-width="3"/>
+  <g stroke="#183f75" stroke-width="5" stroke-linejoin="round">
+    <rect x="392" y="102" width="137" height="170" rx="19" fill="white"/>
+    <rect x="384" y="93" width="153" height="20" rx="8" fill="#c8dcfb"/>
+    <path d="M405 174h110v72H405z" fill="#a6d8fc" stroke="none"/>
+    <path d="M415 163v79m26-94v94m48-94v94" stroke="#78a5d9" stroke-width="4"/>
+    <path d="M481 131h31" stroke-linecap="round"/>
+    <path d="M225 259h298v30c-4 39-47 74-87 81l16 69H323l15-69c-61-7-103-41-113-83z" fill="white"/>
+    <ellipse cx="348" cy="261" rx="125" ry="40" fill="#d3e5fd"/>
+    <ellipse cx="348" cy="262" rx="84" ry="23" fill="#7cbcf1" stroke-width="3"/>
+    <path d="M338 370h98" stroke="#9cb8db" stroke-width="3"/>
+    <path d="M313 440h149" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="#1760e8" stroke-width="3" stroke-dasharray="5 5">
+    <path d="M542 157h54v-72"/><path d="M212 255H126v-47"/><path d="M454 414h140v-54"/>
+  </g>
+  <g fill="#1760e8"><circle cx="596" cy="66" r="25"/><circle cx="126" cy="187" r="25"/><circle cx="594" cy="340" r="25"/></g>
+  <g fill="white" font-family="Arial,sans-serif" font-size="23" text-anchor="middle" font-weight="700"><text x="596" y="74">1</text><text x="126" y="195">2</text><text x="594" y="348">3</text></g>
+  <g fill="#183f75" font-family="sans-serif" font-size="16" text-anchor="middle" font-weight="700"><text x="596" y="31">물탱크</text><text x="126" y="149">변기 안쪽</text><text x="594" y="301">바닥 연결부</text></g>
+  <text x="360" y="489" fill="#536d8e" font-family="sans-serif" font-size="13" text-anchor="middle">증상 위치를 설명하는 개념도 · 제품마다 구조가 다릅니다</text>
+</svg>

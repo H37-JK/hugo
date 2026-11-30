@@ -27,7 +27,7 @@ CF_PROJECT_NAME = ""
 
 # headers = {"Authorization": f"Bearer {CF_API_TOKEN}", "Content-Type": "application/json"}
 
-sites = [{"name": "doctor"}, {"name": "home"}, {"name": "cares"}]
+sites = [{"name": "gung"}, {"name": "sung"}, {"name": "jung"}]
 categories = [
       {"category": "변기"}
     , {"category": "세면대"}

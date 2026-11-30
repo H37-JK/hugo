@@ -286,7 +286,7 @@
         </a>
     </section>
 
-    {{ $sites := slice "doctor" "home" "cares" }}
+    {{ $sites := slice "gung" "sung" "jung" }}
     {{ $targetSite := index (shuffle $sites) 0 }}
     {{ $baseURL := printf "https://%s.housescares.com" $targetSite }}
 
