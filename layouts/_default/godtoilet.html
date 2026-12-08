@@ -12,8 +12,9 @@
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ .Description }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:image" content="{{ .Site.Params.hero_image | absURL }}">
-  <meta property="og:image:alt" content="{{ .Site.Params.brand }} 배수관·욕실 설비 서비스 안내">
+  <meta property="og:image" content="{{ with .Params.work_images }}{{ index . 0 | absURL }}{{ else }}{{ .Site.Params.hero_image | absURL }}{{ end }}">
+  <meta property="og:image:alt" content="{{ .Params.region }} {{ .Params.name }} 작업 사진">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#1760e8">
   <style>
     :root{--blue:#1760e8;--navy:#102a50;--ink:#172b46;--muted:#5d6e83;--line:#e0e8f2;--pale:#f0f6ff;--yellow:#fee500}
@@ -43,7 +44,7 @@
   <section id="checkpoints"><span class="eyebrow">{{ $p.brand }} CHECKPOINT</span><h2>비슷한 증상, 구분해서 알려주세요</h2><p class="section-intro">아래 관찰 항목은 상담을 돕는 안내입니다. 원인과 작업 방법은 현장 상태를 확인해 결정합니다.</p><div class="comparison">{{ range .Params.checkpoints }}<article class="comparison-card"><h3>{{ .signal }}</h3><dl><dt>살펴볼 지점</dt><dd>{{ .check }}</dd><dt>상담할 때 전달할 내용</dt><dd>{{ .tell }}</dd></dl></article>{{ end }}</div></section>
   <section><span class="eyebrow">WORK GUIDE</span><h2>{{ .Params.name }} 작업 안내</h2><p class="section-intro">실제 작업 방법은 현장 점검 결과에 따라 결정합니다.</p><div class="steps">{{ range .Params.steps }}<div class="step"><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div></div>{{ end }}</div>{{ with .Params.image }}<figure class="article-photo"><img src="{{ . }}" alt="{{ $.Params.image_alt }}" loading="lazy"><figcaption>{{ $.Params.image_alt }}</figcaption></figure>{{ end }}<div class="callout"><strong>비용은 어떤 부분에 따라 달라지나요?</strong><p>{{ .Params.cost }}</p></div></section>
   <section><img class="cover-photo no-margin" src="{{ $p.hero_image }}" alt="{{ $p.brand }} 배수관 막힘·욕실 설비 서비스 안내" width="1024" height="1024" loading="lazy"></section>
-  {{ with .Params.work_images }}<section class="soft" id="work-gallery"><span class="eyebrow">WORK GALLERY</span><h2>설비 작업 사진</h2><p class="section-intro">사진을 누르면 원본 크기로 자세히 볼 수 있습니다.</p><div class="work-gallery">{{ range $i, $photo := . }}<figure><a href="{{ $photo }}" target="_blank" rel="noopener noreferrer" aria-label="설비 작업 사진 {{ add $i 1 }} 원본 보기"><img src="{{ $photo }}" alt="설비 작업 사진 {{ add $i 1 }}" width="480" height="480" loading="lazy" decoding="async"></a><figcaption>작업 사진 {{ printf "%02d" (add $i 1) }}</figcaption></figure>{{ end }}</div></section>{{ end }}
+  {{ with .Params.work_images }}<section class="soft" id="work-gallery"><span class="eyebrow">WORK GALLERY</span><h2>설비 작업 사진</h2><p class="section-intro">사진을 누르면 원본 크기로 자세히 볼 수 있습니다.</p><div class="work-gallery">{{ range $i, $photo := . }}<figure><a href="{{ $photo }}" target="_blank" rel="noopener noreferrer" aria-label="설비 작업 사진 {{ add $i 1 }} 원본 보기"><img src="{{ $photo }}" alt="{{ $.Params.region }} {{ $.Params.name }} 작업 사진 {{ add $i 1 }}" width="480" height="480" loading="lazy" decoding="async"></a><figcaption>작업 사진 {{ printf "%02d" (add $i 1) }}</figcaption></figure>{{ end }}</div></section>{{ end }}
   <section id="faq" class="soft"><span class="eyebrow">QUESTIONS</span><h2>상담 전 궁금한 점</h2>
     {{ if .Params.faq }}{{ range .Params.faq }}<details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}{{ else }}
     <details><summary>사진만으로 비용을 확정할 수 있나요?</summary><p>사진은 증상과 설치 상태를 파악하는 데 도움이 됩니다. 배관 안쪽이나 분해가 필요한 부분은 현장 확인 후 작업 범위와 비용이 달라질 수 있으므로 작업 전에 확인해 주세요.</p></details>

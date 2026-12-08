@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote
 import re
 import random
 import shutil
@@ -18,6 +19,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "layouts" / "_default" / "godtoilet.html"
+HOME_TEMPLATE = ROOT / "layouts" / "_default" / "godtoilet_home.html"
 OUTPUT = ROOT / "public_godtoilet"
 MARKER = ".godtoilet-generated"
 BRAND = "변기신"
@@ -27,7 +29,8 @@ FORM = "https://formspree.io/f/xykaagko"
 SUBDOMAINS = ["bungie"]
 HERO_IMAGE = "/images/ssak/1.jpg"
 WORK_IMAGE_COUNT = 6
-TITLE_KEYWORD_PERCENT = 95
+# Search guides treat forced keyword repetition as spam; keep keyword titles to a natural share.
+TITLE_KEYWORD_PERCENT = 50
 RSS_ITEM_LIMIT = 50
 
 # Preserve the address choices from ssak.html independently of that template.
@@ -441,10 +444,10 @@ KEYWORD_TITLES = {
         "{region} 세면대 막힘 업체 상담·배수 작업 안내",
     ],
     "faucet-repair": [
-        "{region} 수전 막힘·누수 점검 업체, 수리와 교체 상담",
-        "{region} 수전 필터 막힘 점검 업체와 물줄기 상담",
-        "{region} 수전 막힘 점검·교체 업체 상담 안내",
-        "{region} 수도꼭지 막힘·수전 누수 업체 상담",
+        "{region} 수전 누수 점검 업체, 수리와 교체 상담",
+        "{region} 수전 누수·물샘 수리 업체 상담",
+        "{region} 수전 교체 업체, 설치 규격과 누수 점검 안내",
+        "{region} 수도꼭지 누수·수전 교체 업체 상담",
     ],
     "drain-clog": [
         "{region} 하수구 막힘 업체, 역류와 배수 점검 상담",
@@ -453,6 +456,13 @@ KEYWORD_TITLES = {
         "{region} 하수구 막힘·역류 업체와 증상별 상담",
     ],
 }
+
+
+# The symptom word each category's keyword titles share ("막힘" does not describe faucets).
+KEYWORD_TERMS = {"toilet-clog": "막힘", "basin-drain": "막힘", "faucet-repair": "누수", "drain-clog": "막힘"}
+FAVICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#1760e8"/>'
+               '<text x="48" y="66" font-size="54" font-weight="900" text-anchor="middle" fill="#fff" '
+               'font-family="system-ui,sans-serif">신</text></svg>\n')
 
 
 def keyword_region_indexes(region_count: int, rng=None) -> set[int]:
@@ -480,6 +490,11 @@ def category_page(region: str, service: dict, rng=None, *, use_keywords: bool | 
         "checkpoints": rng.sample(CHECKPOINTS[service["slug"]], len(CHECKPOINTS[service["slug"]])),
         "faq": rng.sample(service["faq"], len(service["faq"])),
     }
+
+
+def build_timestamp() -> str:
+    """One shared modification time per build, used by sitemap lastmod."""
+    return datetime.now(timezone(timedelta(hours=9))).replace(microsecond=0).isoformat()
 
 
 def read_regions(path: Path) -> list[str]:
@@ -538,6 +553,15 @@ def write_page(content: Path, filename: str, values: dict) -> None:
     target.write_text(json.dumps(values, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def rss_body(page: dict) -> str:
+    """Full visible text of a page for RSS, as Naver asks for whole bodies rather than summaries."""
+    parts = [page["intro"], "증상: " + " / ".join(page["symptoms"]),
+             *(f"{step['title']}: {step['text']}" for step in page["steps"]),
+             "상담 전 준비: " + page["prepare"], "비용 안내: " + page["cost"],
+             *(f"Q. {item['q']} A. {item['a']}" for item in page["faq"])]
+    return "\n".join(parts)
+
+
 def write_rss(path: Path, canonical_host: str, pages: list[dict]) -> None:
     """Publish RSS independently of Hugo's disabled home HTML and default RSS output."""
     base_url = f"https://{canonical_host}/"
@@ -556,7 +580,7 @@ def write_rss(path: Path, canonical_host: str, pages: list[dict]) -> None:
         ET.SubElement(item, "title").text = page["title"]
         ET.SubElement(item, "link").text = url
         ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = url
-        ET.SubElement(item, "description").text = page["description"]
+        ET.SubElement(item, "description").text = page.get("rss_body") or page["description"]
         ET.SubElement(item, "category").text = page["category"]
     ET.ElementTree(rss).write(path, encoding="utf-8", xml_declaration=True)
 
@@ -582,19 +606,23 @@ def prepare_source(source: Path, domain: str, regions: Path, subdomains: list[st
     layouts = source / "layouts"
     layouts.mkdir()
     # Standalone template: no inheritance from the other brands' baseof.html.
-    for name in ("home.html", "single.html", "list.html"):
+    for name in ("single.html", "list.html"):
         shutil.copyfile(TEMPLATE, layouts / name)
+    # The home page shares the content pages' stylesheet but has its own markup.
+    style = re.search(r"<style>.*?</style>", TEMPLATE.read_text(encoding="utf-8"), re.S).group(0)
+    (layouts / "home.html").write_text(HOME_TEMPLATE.read_text(encoding="utf-8").replace("{{/* STYLE */}}", style), encoding="utf-8")
     config = {
         "baseURL": f"https://{canonical_host}/", "locale": "ko-KR", "defaultContentLanguage": "ko", "title": BRAND,
-        "disableKinds": ["home", "taxonomy", "term", "RSS", "section"],
+        "disableKinds": ["taxonomy", "term", "RSS", "section"],
         "outputs": {"home": ["HTML"], "page": ["HTML"]},
         "params": {"brand": BRAND, "phone": PHONE, "tel": PHONE.replace("-", ""), "kakao": KAKAO,
                    "form": FORM, "address_regions": address_regions, "services": SERVICES, "hero_image": HERO_IMAGE,
-                   "start_url": routes[0][0], "region_count": len(names)},
+                   "start_url": "/", "region_count": len(names)},
     }
     (source / "hugo.json").write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
     content = source / "content"
     feed_pages = []
+    lastmod = build_timestamp()
 
     def publish(filename: str, values: dict) -> None:
         feed_pages.append(values)
@@ -605,28 +633,36 @@ def prepare_source(source: Path, domain: str, regions: Path, subdomains: list[st
         selected = random.SystemRandom().sample(work_images, min(WORK_IMAGE_COUNT, len(work_images)))
         photos = [f"/images/work/{path.name}" for path in selected]
         selected_assets.update(photos)
-        write_page(content, filename, {**values, "pagination": pagination_links(domain, subdomains, routes=routes, current_path=values.get("url", "/")),
+        write_page(content, filename, {**values, "lastmod": lastmod, "pagination": pagination_links(domain, subdomains, routes=routes, current_path=values.get("url", "/")),
                                      "page_count": len(routes), "work_images": photos})
 
     keyword_regions = {service["slug"]: keyword_region_indexes(len(names)) for service in SERVICES}
     for number, region in enumerate(names):
         for service in SERVICES:
             values = category_page(region, service, use_keywords=number in keyword_regions[service["slug"]])
+            values["rss_body"] = rss_body(values)
             values["related_services"] = [
                 {"name": other["name"], "url": region_url(region, other["slug"])}
                 for other in SERVICES if other["slug"] != service["slug"]
             ]
             publish(f"regions/area-{number}-{service['slug']}.md", values)
+    # Real home page: brand title plus links to every region and category page.
+    home = {"title": f"{BRAND} | 변기·세면대·수전·하수구 막힘·누수 설비 상담", "lastmod": lastmod,
+            "description": f"{BRAND}은 " + ", ".join(dict.fromkeys(n.split()[1] if len(n.split()) > 1 else n for n in names))
+                           + " 지역의 변기 막힘, 세면대 배수, 수전 누수·교체, 하수구 막힘을 상담합니다.",
+            "regions": [{"name": name, "links": [{"name": service["name"], "url": region_url(name, service["slug"])} for service in SERVICES]}
+                        for name in names]}
+    content.mkdir(parents=True, exist_ok=True)
+    (content / "_index.md").write_text(json.dumps(home, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     static = source / "static"
     for asset in sorted(selected_assets):
         relative = asset.lstrip("/")
         target = static / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "static" / relative, target)
+    (static / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     (static / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{canonical_host}/sitemap.xml\n", encoding="utf-8")
     write_rss(static / "index.xml", canonical_host, feed_pages)
-    # The root is a redirect, not a thirteenth content page.
-    (static / "_redirects").write_text(f"/ {quote(routes[0][0], safe='/')} 302\n", encoding="utf-8")
     # Optional site-verification files must be explicitly placed here for this domain.
     extra = ROOT / "static" / "godtoilet"
     if extra.is_dir():
@@ -640,8 +676,9 @@ def build(domain: str, regions: Path, subdomains: list[str] | None = None) -> Pa
     hugo = shutil.which("hugo")
     if not hugo:
         raise RuntimeError("Hugo 실행 파일이 없습니다. Hugo 설치 후 다시 실행하세요.")
-    if not TEMPLATE.is_file():
-        raise RuntimeError(f"템플릿이 없습니다: {TEMPLATE}")
+    for template in (TEMPLATE, HOME_TEMPLATE):
+        if not template.is_file():
+            raise RuntimeError(f"템플릿이 없습니다: {template}")
     # Only replace this exact, owned build directory; never accept an arbitrary delete path.
     if OUTPUT.is_symlink() or OUTPUT.resolve().parent != ROOT.resolve():
         raise RuntimeError("출력 경로가 프로젝트 내부의 전용 폴더가 아닙니다.")
@@ -655,7 +692,7 @@ def build(domain: str, regions: Path, subdomains: list[str] | None = None) -> Pa
                         "--minify", "--panicOnWarning"], check=True)
         html_files = list(result.rglob("*.html"))
         pages = [p for p in html_files if p.name == "index.html"]
-        expected = len(list((source / "content").rglob("*.md")))
+        expected = len(list((source / "content").rglob("*.md")))  # includes _index.md (home)
         if len(pages) != expected:
             raise RuntimeError(f"페이지 수가 예상과 다릅니다: {len(pages)}")
         if OUTPUT.exists():
@@ -668,15 +705,7 @@ def build(domain: str, regions: Path, subdomains: list[str] | None = None) -> Pa
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
-    """Apply the root redirect when previewing Cloudflare's static output locally."""
-    def send_head(self):
-        if urlsplit(self.path).path == "/":
-            target = (Path(self.directory) / "_redirects").read_text(encoding="utf-8").split()[1]
-            self.send_response(302)
-            self.send_header("Location", target)
-            self.end_headers()
-            return None
-        return super().send_head()
+    """Static preview of the generated output (the home page is a real index.html)."""
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -687,7 +716,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--domain", type=validate_domain, default="godtoilet.com")
     parser.add_argument("--subdomains", nargs="+", type=validate_subdomain, default=SUBDOMAINS,
                         help="페이지네이션에 사용할 서브도메인 목록. 첫 항목이 대표 주소 (기본: bungie)")
-    parser.add_argument("--regions-file", type=Path, default=default_regions_file(), help="지역 목록. dong.txt 우선, 없으면 dong2.txt. 지역당 4개 카테고리 페이지 생성.")
+    parser.add_argument("--regions-file", type=Path, default=default_regions_file(), help="지역 목록. dong_<첫 서브도메인>.txt가 있으면 그 파일, 없으면 dong.txt, 그것도 없으면 dong2.txt. 지역당 4개 카테고리 페이지 생성.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--serve", action="store_true", help="빌드 후 로컬 미리보기 서버 시작")
     mode.add_argument("--deploy", action="store_true", help="빌드 후 Cloudflare Pages에 실제 배포")
@@ -695,6 +724,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--project-name", help="Cloudflare Pages 프로젝트명 (생략 시 첫 서브도메인, 기본: bungie)")
     args = parser.parse_args(argv)
     args.subdomains = list(dict.fromkeys(args.subdomains))
+    # Each site gets its own areas: dong_<first subdomain>.txt wins when --regions-file is not given.
+    site_regions = ROOT / f"dong_{args.subdomains[0]}.txt"
+    if "--regions-file" not in (argv if argv is not None else sys.argv[1:]) and site_regions.is_file():
+        args.regions_file = site_regions
     args.project_name = args.project_name or args.subdomains[0]
     for name in args.subdomains:
         try:

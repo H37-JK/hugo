@@ -1,43 +1,85 @@
-import os
+"""바로뚫음(baroddul.com) 사이트 생성·배포.
+
+사이트마다 dong_baroddul_<사이트>.txt 에 적힌 실제 출장 지역만 페이지로 만듭니다.
+지역 x 5개 작업(변기/싱크대/세면대/하수구·배관/수전) 페이지 + 홈 페이지.
+
+사용법:
+  python baroddul.py                         # 3개 사이트 빌드 후 Cloudflare Pages 배포
+  python baroddul.py --no-deploy             # 빌드만 (public_<사이트>_baroddul.com)
+  python baroddul.py --sites seouldo         # 일부 사이트만
+"""
+import argparse
+import hashlib
+import json
+import random
+import re
 import shutil
 import subprocess
-from dotenv import load_dotenv
-from datetime import datetime
-import random
+import sys
+import tempfile
+import unicodedata
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import quote
 
-load_dotenv()
+ROOT = Path(__file__).resolve().parent
+DOMAIN = "baroddul.com"
+SITES = ["gyungido", "pajudo", "seouldo"]
+BRAND = "바로뚫음"
+PHONE = "010-8681-6763"
+FORM = "https://formspree.io/f/mzdnoanl"
+TEMPLATE = ROOT / "layouts" / "_default" / "baroddul.html"
+HOME_TEMPLATE = ROOT / "layouts" / "_default" / "baroddul_home.html"
+HERO_IMAGE = "/images/baroddul/1.png"
+MARKER = ".baroddul-generated"
+WORK_IMAGE_COUNT = 6
+# 네이버 '키워드 반복·남용' 방지: 제목 중 키워드형('OO 막힘 업체') 비율
+TITLE_KEYWORD_PERCENT = 50
+FAVICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="48" fill="#0b1f4d"/>'
+               '<text x="48" y="64" font-size="50" font-weight="900" text-anchor="middle" fill="#ffd400" '
+               'font-family="system-ui,sans-serif">뚫</text></svg>\n')
 
-your_domain = "baroddul.com"
-# 사용할 템플릿: layouts/_default/baroddul.html
-LAYOUT = "baroddul"
-# 네이버 검색결과에 보일 사이트명 / 대표 이미지(og:image)
-SITE_NAME = "바로뚫음"
-OG_IMAGE = "/images/baroddul/1.png"
 
-sites = [{"name": "gyungido"}, {"name": "pajudo"}, {"name": "seouldo"}]
-categories = [
-    {"category": "변기"},
-    {"category": "세면대"},
-    {"category": "수전"},
-    {"category": "배관"},
-    {"category": "싱크대"},
-    {"category": "하수구"},
-    {"category": "화장실"}
+def photo_range(start, end):
+    return [f"{n}.jpg" for n in range(start, end + 1)]
+
+
+# 블로그 작업 사진 번호 -> 작업 종류 (static/images/work). 없는 종류는 전체 사진에서 고릅니다.
+SERVICES = [
+    {"slug": "toilet", "name": "변기 막힘", "category": "변기", "keys": ["변기"],
+     "photos": photo_range(31, 35) + photo_range(74, 86),
+     "titles": ["{region} 변기 막힘, 장비로 원인부터 확인하고 뚫어드립니다", "{region} 변기 물이 안 내려갈 때 상담 안내",
+                "{region} 변기 막힘·물탱크 부속 수리 상담", "{region} 변기가 넘치기 직전이라면 먼저 확인할 것"],
+     "keyword_titles": ["{region} 변기 막힘 업체", "{region} 변기 막힘 뚫음 업체 상담", "{region} 변기막힘 출장 수리"],
+     "intro": "물이 천천히 빠지거나 넘칠 듯 차오르는 변기 막힘을 스프링 장비와 석션으로 해결합니다."},
+    {"slug": "sink", "name": "싱크대 막힘", "category": "싱크대", "keys": ["싱크대"],
+     "photos": photo_range(9, 13) + photo_range(25, 30) + photo_range(36, 41),
+     "titles": ["{region} 싱크대 물이 고일 때, 배수관 막힘 상담", "{region} 싱크대 배수 불량·역류 점검 안내",
+                "{region} 주방 싱크대 막힘과 수전 교체 상담", "{region} 싱크대 하수구 냄새와 막힘 해결 안내"],
+     "keyword_titles": ["{region} 싱크대 막힘 업체", "{region} 싱크대 막힘 뚫음 업체 상담", "{region} 싱크대막힘 출장 수리"],
+     "intro": "기름때와 음식물 찌꺼기로 좁아진 주방 배수관을 내시경으로 확인하고 뚫어드립니다."},
+    {"slug": "basin", "name": "세면대 막힘", "category": "세면대", "keys": ["세면대"],
+     "photos": photo_range(1, 8) + photo_range(14, 18) + photo_range(42, 50) + photo_range(63, 73),
+     "titles": ["{region} 세면대 물이 안 빠질 때 상담 안내", "{region} 세면대 배수구·트랩 막힘 점검",
+                "{region} 세면대 막힘과 팝업·트랩 교체 상담", "{region} 세면대 교체·배수 수리 안내"],
+     "keyword_titles": ["{region} 세면대 막힘 업체", "{region} 세면대 막힘 뚫음 업체 상담", "{region} 세면대막힘 출장 수리"],
+     "intro": "머리카락과 비누 찌꺼기로 막힌 세면대 배수구, 트랩, 팝업을 점검하고 정리합니다."},
+    {"slug": "drain", "name": "하수구·배관 막힘", "category": "하수구", "keys": ["하수구", "배관"],
+     "photos": [],
+     "titles": ["{region} 하수구 역류·냄새, 배관 내시경 점검 안내", "{region} 욕실·베란다 하수구 막힘 상담",
+                "{region} 배수관 막힘과 고압 세척 상담", "{region} 하수구 물이 역류할 때 확인할 것"],
+     "keyword_titles": ["{region} 하수구 막힘 업체", "{region} 하수구 막힘 뚫음 업체 상담", "{region} 배관막힘 출장 수리"],
+     "intro": "욕실·베란다 하수구 역류와 악취를 배관 내시경으로 원인부터 찾아 해결합니다."},
+    {"slug": "faucet", "name": "수전 교체·누수", "category": "수전", "keys": ["수전"],
+     "photos": photo_range(19, 30) + photo_range(51, 62),
+     "titles": ["{region} 수전 누수·교체 상담 안내", "{region} 수도꼭지 물샘, 카트리지 교체 상담",
+                "{region} 주방·욕실 수전 교체 설치 안내", "{region} 샤워수전·세면대 수전 교체 상담"],
+     "keyword_titles": ["{region} 수전 교체 업체", "{region} 수전 누수 수리 업체 상담", "{region} 수전교체 출장 설치"],
+     "intro": "물이 새거나 온수 조절이 안 되는 수전을 점검하고, 맞는 규격으로 수리·교체합니다."},
 ]
-dos = ['막힘', '교체', '수리', '고장', '뚫음', '문제', '수리', '교체', '고장', '막힘']
-titles = ['업체', '10곳 비교', '업체 리스트', '업체', '업체', '업체', '현금 영수증 가능한 곳', '비교', '리스트', '전문 업체', '서비스 업체']
 
-if os.path.exists('dong2.txt'):
-    with open('dong2.txt', 'r', encoding='utf-8') as f:
-        regions = [line.strip() for line in f if line.strip()]
-else:
-    regions = ['경기도 파주시']
-
-all_images = [f"/images/{i}.png" for i in range(1, 7)]
-# static/images/work 에 실제로 있는 jpg만 사용 (빠진 번호가 있어도 깨진 이미지 방지)
-work_images = [f"/images/work/{f}" for f in sorted(os.listdir("static/images/work")) if f.lower().endswith(".jpg")]
-
-service_descriptions = {
+SERVICE_DESCRIPTIONS = {
     "변기": [
         "변기 막힘은 배관 내 이물질이 주원인입니다. 최신 장비로 막힘을 완벽하게 해결합니다.",
         "오래된 변기 부속품 교체로 물 내림 소음을 해결하고 수명을 늘려드립니다.",
@@ -252,222 +294,238 @@ service_descriptions = {
     ]
 }
 
-today_str = datetime.now().strftime("%Y-%m-%dT%H:%M:%S+09:00")
+
+def seeded(*parts) -> random.Random:
+    """페이지마다 고정된 난수: 빌드할 때마다 본문이 바뀌지 않게 합니다."""
+    digest = hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
+    return random.Random(int(digest[:16], 16))
 
 
-def get_service_description(category_service):
-    for category, description in service_descriptions.items():
-        if category in category_service:
-            return random.choice(description)
-    return ""
+def build_timestamp() -> str:
+    return datetime.now(timezone(timedelta(hours=9))).replace(microsecond=0).isoformat()
 
 
-def get_category_list():
-    return ", ".join([random.choice([c['category'] for c in categories]) + random.choice(dos) for _ in range(3)])
+def regions_file(site: str) -> Path:
+    return ROOT / f"dong_baroddul_{site}.txt"
 
 
-def get_category():
-    return random.choice([c['category'] for c in categories]) + random.choice(dos)
+def read_regions(path: Path) -> list[str]:
+    if not path.is_file():
+        raise ValueError(f"지역 파일이 없습니다: {path} (한 줄에 하나씩 '서울특별시 마포구' 형식)")
+    names = []
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        name = unicodedata.normalize("NFC", " ".join(line.split()))
+        if not name:
+            continue
+        if not re.fullmatch(r"[가-힣A-Za-z0-9 .·()-]+", name):
+            raise ValueError(f"지역명에 사용할 수 없는 문자가 있습니다: {name}")
+        if name not in names:
+            names.append(name)
+    if not names:
+        raise ValueError(f"지역 파일이 비어 있습니다: {path}")
+    return names
 
 
-def get_random_body(region, category):
-    return f"{region} {category} 서비스 전문 업체 바로뚫음 입니다! 24시간 무료 상담 가능 합니다!"
+def short_region(name: str) -> str:
+    """'경기도 고양시 일산동구' -> '고양시 일산동구', '서울특별시 마포구' -> '마포구'."""
+    parts = name.split()
+    return " ".join(parts[1:]) if len(parts) > 1 else name
 
 
-def get_random_title(region, category):
-    return f"{region} {category} {random.choice(titles)}"
+def page_url(number: int, slug: str) -> str:
+    # 영문·숫자만 쓰는 짧은 주소 (한글·공백 인코딩 문제 없음)
+    return f"/area{number}/{slug}/"
 
 
-def prepare_content(content_dir, site):
-    if os.path.exists(content_dir):
-        shutil.rmtree(content_dir)
-    os.makedirs(content_dir)
-    file_name = f"{site}_{your_domain}.txt"
-    captions = []
-    # with open(file_name, "r", encoding="utf-8") as f:
-        # captions = f.read().split(" ")
+def work_photos(site: str, region: str, service: dict, pool: list[str]) -> list[str]:
+    matching = [p for p in service["photos"] if p in pool] or pool
+    rng = seeded(site, region, service["slug"], "photos")
+    chosen = rng.sample(matching, min(WORK_IMAGE_COUNT, len(matching)))
+    return [f"/images/work/{name}" for name in chosen]
 
 
-    region = '경기도 파주시'
-    category = get_category_list()
-    title = f"{region} {category} 바로뚫음"
-    body = get_random_body(region, category)
-    description = get_random_body(region, category)
-    selected_images = random.sample(all_images, 6)
-    images = str(selected_images).replace("'", '"')
-    w_images = random.sample(work_images, 7)
-    work_image1 = w_images[0]
-    work_image2 = w_images[1]
-    work_image3 = w_images[2]
-    work_image4 = w_images[3]
-    work_image5 = w_images[4]
-    work_image6 = w_images[5]
-    work_image7 = w_images[6]
-    # index 파일 생성
-    index_path = os.path.join(content_dir, "_index.md")
-    with open(index_path, "w", encoding="utf-8") as f:
-        f.write(f'''---
-title: "{title}"
-description: "{description}"
-region: "{region}"
-category: "{category}"
-date: "{today_str}"
-unique_body: "{body}"
-images: {images}
-work_image1: {work_image1}
-work_image2: {work_image2}
-work_image3: {work_image3}
-work_image4: {work_image4}
-work_image5: {work_image5}
-work_image6: {work_image6}
-work_image7: {work_image7}
-id: "0"
-layout: "{LAYOUT}"
-site_name: "{SITE_NAME}"
-og_image: "{OG_IMAGE}"
----
-''')
-
-    counter = 1
-
-    for i in range(1, 7):
-        for reg in regions:
-            check = True
-            title = ''
-            body = ''
-            cat = ''
-
-            while check:
-                cat = get_category()
-                body = get_random_body(reg, cat)
-                title = get_random_title(reg, cat)
-                if title not in captions:
-                    captions.append(title)
-                    check = False
-
-            category1 = get_category_list()
-            category2 = get_category_list()
-            category3 = get_category_list()
-            category4 = get_category_list()
-            category5 = get_category_list()
-
-            sink_desc = get_service_description("싱크대") if "싱크대" in cat else ""
-            sink_desc2 = get_service_description("싱크대") if "싱크대" in cat else ""
-            sink_desc3 = get_service_description("싱크대") if "싱크대" in cat else ""
-            sujun_desc = get_service_description("수전") if "수전" in cat else ""
-            sujun_desc2 = get_service_description("수전") if "수전" in cat else ""
-            sujun_desc3 = get_service_description("수전") if "수전" in cat else ""
-            byeongi_desc = get_service_description("변기") if "변기" in cat else ""
-            byeongi_desc2 = get_service_description("변기") if "변기" in cat else ""
-            byeongi_desc3 = get_service_description("변기") if "변기" in cat else ""
-            semyondae_desc = get_service_description("세면대") if "세면대" in cat else ""
-            semyondae_desc2 = get_service_description("세면대") if "세면대" in cat else ""
-            semyondae_desc3 = get_service_description("세면대") if "세면대" in cat else ""
-            baegwan_desc = get_service_description("배관") if "배관" in cat else ""
-            baegwan_desc2 = get_service_description("배관") if "배관" in cat else ""
-            baegwan_desc3 = get_service_description("배관") if "배관" in cat else ""
-            hasu_desc = get_service_description("하수구") if "하수구" in cat else ""
-            hasu_desc2 = get_service_description("하수구") if "하수구" in cat else ""
-            hasu_desc3 = get_service_description("하수구") if "하수구" in cat else ""
-            hwajang_desc = get_service_description("화장실") if "화장실" in cat else ""
-            hwajang_desc2 = get_service_description("화장실") if "화장실" in cat else ""
-            hwajang_desc3 = get_service_description("화장실") if "화장실" in cat else ""
-
-            w_images = random.sample(work_images, 7)
-            work_image1 = w_images[0]
-            work_image2 = w_images[1]
-            work_image3 = w_images[2]
-            work_image4 = w_images[3]
-            work_image5 = w_images[4]
-            work_image6 = w_images[5]
-            work_image7 = w_images[6]
-
-            # individual markdown 파일 생성
-            file_path = os.path.join(content_dir, f"{counter}.md")
-            with open(file_path, "w", encoding="utf-8") as f:
-                f.write(f'''---
-title: "{title}"
-description: "{body}"
-region: "{reg}"
-category: "{cat}"
-date: "{today_str}"
-unique_body: "{body}"
-images: {images}
-id: "{counter}"
-layout: "{LAYOUT}"
-site_name: "{SITE_NAME}"
-og_image: "{OG_IMAGE}"
-sink_description: "{sink_desc}"
-sink_description3: "{sink_desc2}"
-sink_description2: "{sink_desc3}"
-sujun_description: "{sujun_desc}"
-sujun_description2: "{sujun_desc2}"
-sujun_description3: "{sujun_desc3}"
-byeongi_description: "{byeongi_desc}"
-byeongi_description2: "{byeongi_desc2}"
-byeongi_description3: "{byeongi_desc3}"
-semyondae_description: "{semyondae_desc}"
-semyondae_description2: "{semyondae_desc2}"
-semyondae_description3: "{semyondae_desc3}"
-baegwan_description: "{baegwan_desc}"
-baegwan_description2: "{baegwan_desc2}"
-baegwan_description3: "{baegwan_desc3}"
-hasu_desc: "{hasu_desc}"
-hasu_desc2: "{hasu_desc2}"
-hasu_desc3: "{hasu_desc3}"
-hwajang_Desc: "{hwajang_desc}"
-hwajang_Desc2: "{hwajang_desc2}"
-hwajang_Desc3: "{hwajang_desc3}"
-cat1: "{category1}"
-cat2: "{category2}"
-cat3: "{category3}"
-cat4: "{category4}"
-cat5: "{category5}"
-work_image1: {work_image1}
-work_image2: {work_image2}
-work_image3: {work_image3}
-work_image4: {work_image4}
-work_image5: {work_image5}
-work_image6: {work_image6}
-work_image7: {work_image7}
----
-''')
-            counter += 1
-
-            # with open(file_name, "w", encoding="utf-8") as f:
-            #     f.write("\n".join(captions))  # \n 은 줄바꿈(엔터)입니다.
+def service_page(site: str, number: int, region: str, service: dict, use_keywords: bool, pool: list[str]) -> dict:
+    rng = seeded(site, region, service["slug"])
+    area = short_region(region)
+    headline = rng.choice(service["keyword_titles"] if use_keywords else service["titles"]).format(region=area)
+    sentences = []
+    for key in service["keys"]:
+        sentences += SERVICE_DESCRIPTIONS[key]
+    picked = rng.sample(sentences, min(9, len(sentences)))
+    columns = [picked[0:3], picked[3:6], picked[6:9]]
+    photos = work_photos(site, region, service, pool)
+    description = f"{area} {service['name']} 상담. {service['intro']} {picked[0]}"
+    return {
+        "page_type": "service", "region": region, "area": area, "slug": service["slug"],
+        "name": service["name"], "category": service["category"], "url": page_url(number, service["slug"]),
+        "title": f"{headline} | {BRAND}", "headline": headline, "description": description,
+        "intro": service["intro"], "columns": columns, "work_images": photos,
+    }
 
 
-def deploy_to_cloudflare(site_name, content_dir, output_dir):
-    print(f"\n--- 🚀 [{site_name}] Pages 배포 시작 ---")
+def rss_body(page: dict) -> str:
+    lines = [page["description"]]
+    for column in page["columns"]:
+        lines += column
+    return "\n".join(lines)
+
+
+def write_rss(path: Path, host: str, pages: list[dict]) -> None:
+    base = f"https://{host}"
+    atom = "http://www.w3.org/2005/Atom"
+    ET.register_namespace("atom", atom)
+    rss = ET.Element("rss", {"version": "2.0"})
+    channel = ET.SubElement(rss, "channel")
+    for tag, value in (("title", f"{BRAND} 지역별 막힘·누수 상담"), ("link", base + "/"),
+                       ("description", f"{BRAND} 변기·싱크대·세면대·하수구 막힘, 수전 교체 상담"), ("language", "ko")):
+        ET.SubElement(channel, tag).text = value
+    ET.SubElement(channel, f"{{{atom}}}link", {"href": base + "/index.xml", "rel": "self", "type": "application/rss+xml"})
+    for page in pages:
+        item = ET.SubElement(channel, "item")
+        url = base + quote(page["url"], safe="/")
+        ET.SubElement(item, "title").text = page["title"]
+        ET.SubElement(item, "link").text = url
+        ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = url
+        ET.SubElement(item, "description").text = rss_body(page)
+        ET.SubElement(item, "category").text = page["category"]
+    ET.ElementTree(rss).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def write_json(path: Path, values: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(values, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def prepare_source(source: Path, site: str, names: list[str]) -> None:
+    host = f"{site}.{DOMAIN}"
+    pool = sorted(p.name for p in (ROOT / "static" / "images" / "work").glob("*.jpg"))
+    if not pool:
+        raise RuntimeError("static/images/work 에 작업 사진(jpg)이 없습니다.")
+    # 문의 폼 주소 선택: 이 사이트 출장 지역만
+    address = {}
+    for name in names:
+        parts = name.split()
+        cities = address.setdefault(parts[0], [])
+        if len(parts) > 1 and parts[1] not in cities:
+            cities.append(parts[1])
+
+    layouts = source / "layouts"
+    layouts.mkdir(parents=True)
+    for name in ("single.html", "list.html"):
+        shutil.copyfile(TEMPLATE, layouts / name)
+    shutil.copyfile(HOME_TEMPLATE, layouts / "home.html")
+    config = {
+        "baseURL": f"https://{host}/", "locale": "ko-KR", "defaultContentLanguage": "ko", "title": BRAND,
+        "disableKinds": ["taxonomy", "term", "RSS", "section"],
+        "outputs": {"home": ["HTML"], "page": ["HTML"]},
+        "params": {"brand": BRAND, "phone": PHONE, "tel": PHONE.replace("-", ""), "form": FORM,
+                   "hero_image": HERO_IMAGE, "address_regions": address,
+                   "services": [{"slug": s["slug"], "name": s["name"], "intro": s["intro"]} for s in SERVICES],
+                   "areas": [short_region(n) for n in names]},
+    }
+    (source / "hugo.json").write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
+
+    content = source / "content"
+    lastmod = build_timestamp()
+    pages = []
+    for service in SERVICES:
+        # 키워드형 제목은 지역의 절반 정도만, 위치는 고정 난수로
+        rng = seeded(site, service["slug"], "keywords")
+        keyword_regions = set(rng.sample(range(len(names)), (len(names) * TITLE_KEYWORD_PERCENT + 99) // 100))
+        for number, region in enumerate(names, 1):
+            pages.append(service_page(site, number, region, service, number - 1 in keyword_regions, pool))
+    for page in pages:
+        number = int(page["url"].split("/")[1][4:])
+        page["same_area"] = [{"name": f"{p['area']} {p['name']}", "url": p["url"]}
+                             for p in pages if p["region"] == page["region"] and p["slug"] != page["slug"]]
+        page["same_service"] = [{"name": f"{p['area']} {p['name']}", "url": p["url"]}
+                                for p in pages if p["slug"] == page["slug"] and p["region"] != page["region"]]
+        write_json(content / f"area{number}" / f"{page['slug']}.md", {**page, "lastmod": lastmod})
+    area_list = ", ".join(short_region(n) for n in names)
+    home = {
+        "title": f"{BRAND} | {area_list} 변기·싱크대·세면대·하수구 막힘 상담", "lastmod": lastmod,
+        "description": f"{BRAND}은 {area_list} 지역의 변기·싱크대·세면대·하수구 막힘과 수전 교체를 상담합니다.",
+        "regions": [{"name": short_region(name),
+                     "links": [{"name": s["name"], "url": page_url(i, s["slug"])} for s in SERVICES]}
+                    for i, name in enumerate(names, 1)],
+    }
+    write_json(content / "_index.md", home)
+
+    static = source / "static"
+    used = {HERO_IMAGE.lstrip("/"), "js/tailwind.js"} | {f"images/work/{p}" for p in pool}
+    for relative in sorted(used):
+        target = static / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / "static" / relative, target)
+    (static / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
+    (static / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{host}/sitemap.xml\n", encoding="utf-8")
+    write_rss(static / "index.xml", host, pages)
+    # 네이버/구글 소유확인 파일: 예전처럼 static/ 바로 아래 것 + static/baroddul/ 아래 것
+    for folder in (ROOT / "static", ROOT / "static" / "baroddul"):
+        if folder.is_dir():
+            for file in folder.iterdir():
+                if file.is_file() and re.fullmatch(r"(?:naver[a-f0-9]+|google[a-f0-9]+)\.html", file.name):
+                    shutil.copyfile(file, static / file.name)
+
+
+def build(site: str) -> Path:
+    hugo = shutil.which("hugo")
+    if not hugo:
+        raise RuntimeError("Hugo 실행 파일이 없습니다.")
+    for template in (TEMPLATE, HOME_TEMPLATE):
+        if not template.is_file():
+            raise RuntimeError(f"템플릿이 없습니다: {template}")
+    output = ROOT / f"public_{site}_{DOMAIN}"
+    if output.exists() and not (output / MARKER).is_file():
+        # 예전 baroddul.py 출력 폴더(표시 파일 없음)만 이름 규칙으로 확인 후 교체
+        if not output.is_dir() or output.is_symlink():
+            raise RuntimeError(f"출력 경로를 확인하세요: {output}")
+    names = read_regions(regions_file(site))
+    with tempfile.TemporaryDirectory(prefix=f"baroddul-{site}-") as folder:
+        source = Path(folder)
+        prepare_source(source, site, names)
+        result = source / "public"
+        subprocess.run([hugo, "--source", str(source), "--destination", str(result), "--minify", "--panicOnWarning"], check=True)
+        pages = [p for p in result.rglob("index.html")]
+        expected = len(list((source / "content").rglob("*.md")))
+        if len(pages) != expected:
+            raise RuntimeError(f"페이지 수가 예상과 다릅니다: {len(pages)} / {expected}")
+        if output.exists():
+            shutil.rmtree(output)
+        shutil.copytree(result, output)
+        (output / MARKER).write_text("Generated by baroddul.py\n", encoding="utf-8")
+        (output / ".assetsignore").write_text(f"{MARKER}\n.assetsignore\n", encoding="utf-8")
+    print(f"✅ [{site}] 빌드 완료: {len(pages)}개 페이지 ({len(names)}개 지역) → {output.name}", flush=True)
+    return output
+
+
+def deploy(site: str, output: Path) -> None:
+    wrangler = shutil.which("wrangler")
+    if not wrangler:
+        raise RuntimeError("Wrangler CLI를 찾지 못했습니다.")
+    print(f"--- 🚀 [{site}] Pages 배포 시작 ---", flush=True)
+    subprocess.run([wrangler, "pages", "deploy", str(output), f"--project-name={site}"], check=True, cwd=ROOT)
+    print(f"✅ [{site}] 배포 성공: https://{site}.{DOMAIN}/", flush=True)
+
+
+def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=f"{BRAND} ({DOMAIN}) 사이트 빌드·배포")
+    parser.add_argument("--sites", nargs="+", choices=SITES, default=SITES)
+    parser.add_argument("--no-deploy", action="store_true", help="빌드만 하고 배포하지 않음")
+    args = parser.parse_args(argv)
     try:
-        target_url = f"https://{site_name}.{your_domain}"
-
-        cmd = f'hugo -c "{content_dir}" -b "{target_url}" --destination "{output_dir}" --cleanDestinationDir'
-        subprocess.run(cmd, shell=True, check=True)
-        print(f"✅ [{site_name}] 빌드 성공: {target_url} (소스: {content_dir} -> 출력: {output_dir})")
-
-        cmd_deploy = f"wrangler pages deploy {output_dir} --project-name={site_name}"
-        subprocess.run(cmd_deploy, shell=True, check=True)
-        print(f"✅ [{site_name}] 배포 성공: {target_url}")
-    except Exception as e:
-        print(f"❌ 배포/빌드 실패: {e}")
-
-
-def deploy():
-    for site in sites:
-        site_name = site['name']
-        content_dir = f"content_{site_name}_{your_domain}"
-        output_dir = f"public_{site_name}_{your_domain}"
-
-        prepare_content(content_dir, site_name)
-
-        deploy_to_cloudflare(site_name, content_dir, output_dir)
-        cmd_deploy = f"rmdir /s /q {content_dir}"
-        subprocess.run(cmd_deploy, shell=True, check=True)
-        # cmd_deploy = f"rmdir /s /q {output_dir}"
-        # subprocess.run(cmd_deploy, shell=True, check=True)
+        for site in args.sites:
+            output = build(site)
+            if not args.no_deploy:
+                deploy(site, output)
+        return 0
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        print(f"❌ 실패: {error}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
-    deploy()
+    raise SystemExit(main())
