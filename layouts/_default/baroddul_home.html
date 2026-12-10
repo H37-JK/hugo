@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <meta name="description" content="{{ .Params.description }}">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.Params.brand }}" href="{{ "index.xml" | absURL }}">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.Params.brand }}">
+    <meta property="og:title" content="{{ .Title }}">
+    <meta property="og:description" content="{{ .Params.description }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:image" content="{{ with .Params.work_images }}{{ index . 0 | absURL }}{{ else }}{{ site.Params.hero_image | absURL }}{{ end }}">
+    <meta property="og:image:alt" content="{{ site.Params.brand }}">
+    <script src="/js/tailwind.js"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>body { font-family: "Pretendard", sans-serif; word-break: keep-all; }</style>
+    <script type="application/ld+json">
+    {{ dict "@context" "https://schema.org" "@type" "PlumbingService" "name" site.Params.brand "url" .Permalink "telephone" site.Params.phone "description" .Params.description "areaServed" site.Params.areas | jsonify | safeJS }}
+    </script>
+</head>
+{{ $phone := site.Params.phone }}
+{{ $tel := site.Params.tel }}
+<body class="bg-[#f4f6fb] text-slate-800 pb-20 md:pb-0">
+
+<!-- 1. 상단 옐로우 띠 -->
+<div class="bg-[#ffd400] text-[#0b1f4d] text-xs py-2 px-4 text-center font-extrabold tracking-wide">
+    <i class="fa-solid fa-bolt mr-1"></i> 24시간 긴급 출동 · 내시경 장비로 원인부터 확인 · 무료 상담
+</div>
+
+<!-- 2. 헤더 -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 px-5 py-3">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+        <a href="/" class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-[#0b1f4d] rounded-full flex items-center justify-center ring-4 ring-[#ffd400]">
+                <i class="fa-solid fa-droplet text-[#ffd400] text-lg"></i>
+            </div>
+            <div class="leading-tight">
+                <div class="text-xl font-black text-[#0b1f4d] tracking-tight">바로뚫음</div>
+                <div class="text-[10px] text-slate-500 font-semibold">배수관 막힘해결 전문</div>
+            </div>
+        </a>
+        <a href="tel:{{ $tel }}" class="bg-[#0b1f4d] hover:bg-[#13306f] text-white text-sm font-extrabold pl-3 pr-4 py-2.5 rounded-full transition flex items-center gap-2">
+            <span class="w-7 h-7 bg-[#ffd400] rounded-full flex items-center justify-center text-[#0b1f4d] text-xs"><i class="fa-solid fa-phone"></i></span>
+            <span class="hidden sm:inline">{{ $phone }}</span>
+            <span class="sm:hidden">전화상담</span>
+        </a>
+    </div>
+</header>
+
+<!-- 히어로 -->
+<section class="bg-[#0b1f4d] text-white">
+    <div class="max-w-5xl mx-auto px-5 py-14 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+            <h1 class="text-3xl md:text-[40px] font-black leading-tight mb-4">{{ site.Params.brand }}<br><span class="text-[#ffd400]">막힘·누수 출장 상담</span></h1>
+            <p class="text-slate-300 text-sm md:text-base mb-6 leading-relaxed">{{ .Params.description }}</p>
+            <a href="tel:{{ $tel }}" class="inline-flex bg-[#ffd400] hover:bg-[#ffe14d] text-[#0b1f4d] font-black py-4 px-8 rounded-2xl text-lg items-center gap-2"><i class="fa-solid fa-phone-volume"></i> {{ $phone }}</a>
+        </div>
+        <img src="{{ site.Params.hero_image }}" alt="{{ site.Params.brand }} 출장 기사" class="w-full rounded-3xl border-4 border-white shadow-2xl">
+    </div>
+</section>
+
+<!-- 작업 종류 -->
+<section id="services" class="max-w-5xl mx-auto px-5 py-14">
+    <span class="text-xs font-black text-[#1d4ed8] tracking-widest">SERVICE</span>
+    <h2 class="text-2xl font-black text-[#0b1f4d] mt-1 mb-8">작업 종류</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+        {{ range site.Params.services }}
+        <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <h3 class="font-black text-[#0b1f4d] mb-2">{{ .name }}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">{{ .intro }}</p>
+        </div>
+        {{ end }}
+    </div>
+</section>
+
+<!-- 출장 지역 -->
+<section id="areas" class="bg-white border-y border-slate-200 py-14 px-5">
+    <div class="max-w-5xl mx-auto">
+        <span class="text-xs font-black text-[#1d4ed8] tracking-widest">AREA</span>
+        <h2 class="text-2xl font-black text-[#0b1f4d] mt-1 mb-8">출장 지역</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+            {{ range .Params.regions }}
+            <div class="rounded-2xl border border-slate-200 p-5 bg-[#f8fafd]">
+                <h3 class="font-black text-[#0b1f4d] mb-3">{{ .name }}</h3>
+                <div class="flex flex-wrap gap-2">
+                    {{ range .links }}<a href="{{ .url }}" class="bg-white border border-slate-200 text-xs text-slate-600 px-3 py-1.5 rounded-full hover:border-[#0b1f4d]">{{ .name }}</a>{{ end }}
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>
+
+<!-- 11. 푸터 -->
+<footer class="bg-[#081738] text-slate-400 py-10 px-5 text-xs">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:justify-between gap-4">
+        <div class="space-y-1.5">
+            <p class="text-white font-black text-base"><i class="fa-solid fa-droplet text-[#ffd400] mr-1"></i> 바로뚫음</p>
+            <p>싱크대 · 변기 · 세면대 · 하수구 · 배수관 막힘해결 전문</p>
+            <p>출장 지역: {{ delimit site.Params.areas ", " }}</p>
+            <p>고객센터: {{ $phone }}</p>
+        </div>
+        <p class="text-slate-500 md:self-end">Copyright © {{ site.Params.brand }}. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- 12. 모바일 하단 고정 바 -->
+<div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-3 flex gap-2 z-50 md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <a href="#areas" class="flex-1 bg-slate-100 text-[#0b1f4d] font-bold py-3 text-center rounded-xl text-sm flex items-center justify-center gap-2">
+        <i class="fa-solid fa-map-location-dot"></i> 출장 지역
+    </a>
+    <a href="tel:{{ $tel }}" class="flex-[1.4] bg-[#ffd400] text-[#0b1f4d] font-black py-3 text-center rounded-xl text-sm flex items-center justify-center gap-2">
+        <i class="fa-solid fa-phone"></i> {{ $phone }}
+    </a>
+</div>
+
+<!-- 플로팅 전화 버튼 (데스크톱) -->
+<div class="hidden md:block fixed bottom-6 right-6 z-50">
+    <a href="tel:{{ $tel }}" class="relative flex items-center justify-center w-16 h-16 bg-[#0b1f4d] text-[#ffd400] rounded-full shadow-2xl ring-4 ring-[#ffd400] text-2xl" title="전화 상담">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-[#ffd400] opacity-40 animate-ping"></span>
+        <i class="relative fa-solid fa-phone"></i>
+    </a>
+</div>
+
+</body>
+</html>

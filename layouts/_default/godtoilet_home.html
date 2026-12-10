@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Params.brand }} RSS" href="{{ "index.xml" | absURL }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ .Site.Params.brand }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ .Site.Params.hero_image | absURL }}">
+  <meta property="og:image:alt" content="{{ .Site.Params.brand }} 설비 상담">
+  <meta name="theme-color" content="#1760e8">
+  {{/* STYLE */}}
+</head>
+<body>
+{{ $p := .Site.Params }}
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="header"><div class="header-inner">
+  <a class="brand" href="/" aria-label="{{ $p.brand }} 홈"><span class="brand-mark" aria-hidden="true">신</span><span><strong>{{ $p.brand }}</strong><small>GODTOILET</small></span></a>
+  <a class="header-call" href="tel:{{ $p.tel }}">전화 상담 ↗</a>
+</div></header>
+<main id="main">
+  <section class="hero"><span class="pill">변기 · 세면대 · 수전 · 하수구</span>
+    <h1>{{ $p.brand }} <em>설비 상담</em></h1>
+    <p>{{ .Description }}</p>
+    <div class="actions"><a class="btn btn-blue" href="tel:{{ $p.tel }}">전화 {{ $p.phone }}</a><a class="btn btn-kakao" href="{{ $p.kakao }}" target="_blank" rel="noopener noreferrer">카카오톡 상담</a></div>
+  </section>
+  <section class="soft" id="services"><span class="eyebrow">SERVICES</span><h2>상담 분야</h2>
+    <div class="service-list">{{ range $i, $s := $p.services }}<div class="service-card"><span class="service-number">{{ add $i 1 }}</span><div><h3>{{ $s.name }}</h3><p>{{ $s.description }}</p></div></div>{{ end }}</div>
+  </section>
+  <section id="areas"><span class="eyebrow">AREAS</span><h2>출장 지역</h2><p class="section-intro">지역과 증상을 고르면 해당 지역 상담 안내로 이동합니다.</p>
+    <div class="region-cards">{{ range .Params.regions }}<div class="region-card"><h3>{{ .name }}</h3><nav class="related" aria-label="{{ .name }} 상담 분야">{{ range .links }}<a href="{{ .url }}">{{ .name }}</a> {{ end }}</nav></div>{{ end }}</div>
+  </section>
+</main>
+<footer class="footer"><strong>{{ $p.brand }} · GODTOILET</strong><p>변기 증상부터 살피는 설비 상담</p><nav aria-label="하단 메뉴"><a href="/">홈</a><a href="#services">서비스 안내</a><a href="#areas">출장 지역</a><a href="tel:{{ $p.tel }}">{{ $p.phone }}</a></nav><small>© {{ $p.brand }}. All rights reserved.</small></footer>
+<div class="bottom-bar"><nav class="bottom-inner" aria-label="빠른 상담"><a class="btn btn-kakao" href="{{ $p.kakao }}" target="_blank" rel="noopener noreferrer">카카오톡 접수</a><a class="btn btn-blue" href="tel:{{ $p.tel }}">전화 연결 ↗</a></nav></div>
+</body>
+</html>
