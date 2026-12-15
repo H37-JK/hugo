@@ -58,7 +58,9 @@ class SulbiTest(unittest.TestCase):
         self.assertEqual(title.count("운정"), 1)
 
     def test_deploy_blocked_while_example_data_remains(self):
-        blockers = build.deploy_blockers(self.site, self.regions, self.cases)
+        site = copy.deepcopy(self.site)
+        site.update(phone="010-0000-0000", base_url="https://YOUR-PROJECT.pages.dev", cf_project="YOUR-PROJECT")
+        blockers = build.deploy_blockers(site, self.regions, self.cases)
         self.assertTrue(any("phone" in b for b in blockers))
         self.assertTrue(any("사례" in b for b in blockers))
 
