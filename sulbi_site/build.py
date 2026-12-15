@@ -267,8 +267,7 @@ def shell(site: dict, page: Page) -> str:
     nav = "".join(f'<a href="/services/{s["slug"]}/">{e(s["name"])}</a>' for s in site["services"])
     has_cases = site.get("_has_cases", False)
     case_nav = '<a href="/cases/">시공 사례</a>' if has_cases else ""
-    rss_link = (f'<link rel="alternate" type="application/rss+xml" title="{e(site["brand"])} 시공 사례" href="{e(base)}/rss.xml">'
-                if has_cases else "")
+    rss_link = f'<link rel="alternate" type="application/rss+xml" title="{e(site["brand"])}" href="{e(base)}/rss.xml">'
     kakao = (f'<a class="bar-kakao" href="{e(site["kakao"])}" rel="nofollow noopener" target="_blank">{icon("chat")}카톡 상담</a>'
              if site.get("kakao") else "")
     biz = site.get("business", {})
@@ -282,6 +281,7 @@ def shell(site: dict, page: Page) -> str:
 <meta name="description" content="{e(page.description)}">
 <link rel="canonical" href="{e(url)}">
 {'<meta name="robots" content="noindex, follow">' if page.noindex else ''}
+{f'<meta name="naver-site-verification" content="{e(site["naver_meta"])}">' if site.get("naver_meta") else ''}
 <meta property="og:type" content="{page.og_type}">
 <meta property="og:site_name" content="{e(site["brand"])}">
 <meta property="og:title" content="{e(page.title)}">
@@ -308,7 +308,7 @@ def shell(site: dict, page: Page) -> str:
 <footer class="foot">
   <div class="wrap foot-inner">
     <div><b>{e(site["brand"])}</b><p>{e(site["tagline"])} · 전화 {e(site["phone"])}</p>{f"<p>{biz_line}</p>" if biz_line else ""}</div>
-    <nav>{nav}{case_nav}<a href="/sitemap.xml">사이트맵</a>{'<a href="/rss.xml">RSS</a>' if has_cases else ''}</nav>
+    <nav>{nav}{case_nav}<a href="/sitemap.xml">사이트맵</a><a href="/rss.xml">RSS</a></nav>
   </div>
 </footer>
 <div class="bar"><a class="bar-call" href="tel:{e(site["phone"])}">{icon("phone")}전화 상담</a>{kakao}</div>
@@ -529,10 +529,24 @@ def rss(site, cases, region_by, service_by, now: datetime) -> str:
       <pubDate>{format_datetime(published)}</pubDate>
       <description>{e(desc)}</description>
     </item>""")
+    if not items:
+        # 사례가 아직 없으면 서비스 안내 페이지를 항목으로 (빈 RSS는 네이버가 받지 않음)
+        published = datetime.fromisoformat(site.get("published", now.date().isoformat())).replace(hour=9, tzinfo=KST)
+        for s in site["services"]:
+            url = f'{site["base_url"]}/services/{s["slug"]}/'
+            items.append(f"""    <item>
+      <title>{e(s["name"])} 작업 과정 안내</title>
+      <link>{e(url)}</link>
+      <guid>{e(url)}</guid>
+      <category>{e(s["name"])}</category>
+      <pubDate>{format_datetime(published)}</pubDate>
+      <description>{e(s["summary"])}</description>
+    </item>""")
+    title = f'{site["brand"]} 시공 사례' if cases else site["brand"]
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{e(site["brand"])} 시공 사례</title>
+    <title>{e(title)}</title>
     <link>{e(site["base_url"])}/</link>
     <description>{e(site["tagline"])} 시공 기록</description>
     <language>ko</language>

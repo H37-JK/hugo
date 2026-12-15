@@ -81,7 +81,7 @@ class SulbiTest(unittest.TestCase):
         self.assertEqual(build.deploy_blockers(site, regions, cases), [])
 
     def test_naver_worker_generated_only_when_configured(self):
-        files, _ = self.render()
+        files, _ = self.render(site={**self.site, "naver_verification": []})
         self.assertNotIn("/_worker.js", files)
         site = copy.deepcopy(self.site)
         site["naver_verification"] = ["naver" + "a" * 32 + ".html"]
@@ -112,6 +112,10 @@ class SulbiTest(unittest.TestCase):
     def test_no_price_table(self):
         files, _ = self.render()
         self.assertNotIn('class="price"', files["/services/toilet/"])
+
+    def test_rss_never_empty(self):
+        files, _ = build.render(self.site, [{**r} for r in self.regions], [], now=NOW)
+        self.assertEqual(files["/rss.xml"].count("<item>"), len(self.site["services"]))
 
 if __name__ == "__main__":
     unittest.main()
