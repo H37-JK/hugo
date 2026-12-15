@@ -1,6 +1,7 @@
 """공공데이터포털(국토교통부 K-apt)에서 지역별 아파트 단지 정보를 받아 data/areas/*.json 으로 저장합니다.
 
-    python sulbi_site/fetch_areas.py            # areas.json 에 적힌 시군구 전부
+    python sulbi_site/fetch_areas.py            # areas.json 에 적힌 시군구 전부 (단지 목록만)
+    python sulbi_site/fetch_areas.py --basic    # 준공일·세대수 등 단지 기본정보까지 (호출 많음)
     python sulbi_site/fetch_areas.py paju       # 특정 시군구만
     python sulbi_site/fetch_areas.py --sido 28  # 시도 코드로 시군구 이름·코드 확인 (새 지역 추가할 때)
 
@@ -207,9 +208,11 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--sido"]:
         show_sido(key, argv[1])
         return 0
+    with_basic = "--basic" in argv          # 기본정보(준공·세대)까지 받기. 기본은 단지 목록만.
+    argv = [a for a in argv if a != "--basic"]
     config = json.loads(AREAS_CONFIG.read_text(encoding="utf-8"))
     targets = [a for a in config if not argv or a["slug"] in argv]
-    basic_ok = [True]
+    basic_ok = [with_basic]
     for area in targets:
         try:
             fetch_area(key, area, basic_ok)

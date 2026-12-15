@@ -9,961 +9,2235 @@
    "code": "A40370610",
    "name": "갈산 대동2차 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19930507",
+   "households": 623,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "대동건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 주부토로 201"
   },
   {
    "code": "A40378701",
    "name": "갈산 동남 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19920925",
+   "households": 278,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "동남기업",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 갈월서로 27"
   },
   {
    "code": "A40370702",
    "name": "갈산 동아 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19930602",
+   "households": 280,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "동아주택",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 갈월동로 42"
   },
   {
    "code": "A40378805",
    "name": "갈산 아주 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19920924",
+   "households": 340,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "아주건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 갈월서로 26"
   },
   {
    "code": "A40375111",
    "name": "갈산 주공1단지 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19920629",
+   "households": 1650,
+   "buildings": 9,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "대한주택공사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 굴포로 81"
   },
   {
    "code": "A40371003",
    "name": "갈산 팬더 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19930512",
+   "households": 280,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)중부종합건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 갈월동로 34"
   },
   {
    "code": "A40378608",
    "name": "갈산 하나 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19921105",
+   "households": 526,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "한국공영",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 갈월서로 45"
   },
   {
    "code": "A40376904",
    "name": "갈산 한국 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19930522",
+   "households": 280,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "한국주택건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 갈월동로 40"
   },
   {
    "code": "A40370302",
    "name": "갈산1동 태화 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19940908",
+   "households": 410,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "태화건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평북로 313"
   },
   {
    "code": "A40370404",
    "name": "갈산1동 한국 아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19931119",
+   "households": 520,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "한국종합건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평대로278번길 42"
   },
   {
    "code": "A40370906",
    "name": "갈산2동 태화아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19920620",
+   "households": 390,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "태화건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 갈월서로 46"
   },
   {
    "code": "A40370607",
    "name": "갈산대동1차아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19921128",
+   "households": 420,
+   "buildings": 5,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "대동건설주식회사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 주부토로 193"
   },
   {
    "code": "A40308001",
    "name": "갈산대성유니드",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "20070410",
+   "households": 247,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "대성산업",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 새갈로 57"
   },
   {
    "code": "A40380101",
    "name": "갈산동정광아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19900407",
+   "households": 311,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "정광주택(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 평천로306번길 27"
   },
   {
    "code": "A40378909",
    "name": "갈산두산",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19921119",
+   "households": 574,
+   "buildings": 7,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "(주)동산토건",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 갈월동로 45"
   },
   {
    "code": "A40380103",
    "name": "갈산이안아파트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "20011123",
+   "households": 414,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "대우자동차판매(주)건설부문",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 평천로305번길 15"
   },
   {
    "code": "A10024261",
    "name": "부평지웰에스테이트",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "20210524",
+   "households": 151,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "신영건설(주)",
+   "kind": "주상복합",
+   "road_address": "인천광역시 부평구 주부토로249번길 17"
   },
   {
    "code": "A40308002",
    "name": "인천갈산2(공단)",
    "dong": "갈산동",
-   "bjd": "2823710600"
+   "bjd": "2823710600",
+   "use_date": "19920530",
+   "households": 1170,
+   "buildings": 5,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "한국토지주택공사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 주부토로 206"
   },
   {
    "code": "A40312001",
    "name": "부평 자이아파트",
    "dong": "구산동",
-   "bjd": "2823710900"
+   "bjd": "2823710900",
+   "use_date": "20060927",
+   "households": 719,
+   "buildings": 9,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "GS자이",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 일신로 120"
   },
   {
    "code": "A40381402",
    "name": "대동(494-1)",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19910608",
+   "households": 686,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)대동건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부일로113번길 11"
   },
   {
    "code": "A40372608",
    "name": "부개 뉴서울 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19890919",
+   "households": 1140,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "뉴서울 주택건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 충선로 191"
   },
   {
    "code": "A40381301",
    "name": "부개 동아 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19881015",
+   "households": 384,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "동아주택",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주남로113번길 12"
   },
   {
    "code": "A40372401",
    "name": "부개 성일 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19901123",
+   "households": 415,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "성일건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 수변로52번길 6"
   },
   {
    "code": "A40381302",
    "name": "부개 욱일 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19881029",
+   "households": 468,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "욱일주택",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 장제로 234"
   },
   {
    "code": "A40375607",
    "name": "부개 주공1단지 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19960911",
+   "households": 1044,
+   "buildings": 11,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "화신종합건설,한진건설,풍창건설,경우전기,한진건설,세원종합조경",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주남로 143"
   },
   {
    "code": "A40373105",
    "name": "부개 주공5단지 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19980618",
+   "households": 960,
+   "buildings": 10,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "풍창. 삼협. 기산",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부개로 11"
   },
   {
    "code": "A40373209",
    "name": "부개 주공6단지 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19971022",
+   "households": 1240,
+   "buildings": 14,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "LH공사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부개로 12"
   },
   {
    "code": "A40372503",
    "name": "부개 주공7단지 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19980601",
+   "households": 957,
+   "buildings": 13,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "대한주택공사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수천로 118"
   },
   {
    "code": "A40372706",
    "name": "부개 푸른마을삼부한신 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19990629",
+   "households": 1020,
+   "buildings": 12,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "삼부토건(주),한신공영(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부개로 58"
   },
   {
    "code": "A40381001",
    "name": "부개 현대 직장조합 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19930520",
+   "households": 184,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "현대건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경인로1083번길 32"
   },
   {
    "code": "A40381304",
    "name": "부개대동아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19881029",
+   "households": 708,
+   "buildings": 8,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "대동건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주로 640"
   },
   {
    "code": "A10021405",
    "name": "부개대진 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19881129",
+   "households": 258,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "대진주택건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주로 654"
   },
   {
    "code": "A40379801",
    "name": "부개동도센트리움",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "20141022",
+   "households": 217,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "동도건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경인로1099번길 39"
   },
   {
    "code": "A10022918",
    "name": "부개백영아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19990227",
+   "households": 128,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "백영건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 수변로 115"
   },
   {
    "code": "A10024168",
    "name": "부개역코오롱하늘채아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "20210813",
+   "households": 526,
+   "buildings": 6,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "코오롱글로벌(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평문화로 216"
   },
   {
    "code": "A40372301",
    "name": "부개역푸르지오",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "20100128",
+   "households": 1054,
+   "buildings": 12,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)대우건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부일로 69"
   },
   {
    "code": "A40373010",
    "name": "부개주공3단지아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19960804",
+   "households": 1724,
+   "buildings": 19,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "(주)한양,서광(주), 삼양건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주남로 144"
   },
   {
    "code": "A40372803",
    "name": "부개지구보람아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19980731",
+   "households": 576,
+   "buildings": 8,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "신명주택건설, 상우종합건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주남로 175"
   },
   {
    "code": "A40372102",
    "name": "부평 한국 아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19920713",
+   "households": 580,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "한국종합건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수로120번길 11"
   },
   {
    "code": "A10024507",
    "name": "부평코오롱하늘채아파트",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "20201215",
+   "households": 922,
+   "buildings": 7,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "코오롱글로벌",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수천로 117"
   },
   {
    "code": "A10023792",
    "name": "이편한세상 부평역 어반루체",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "20220503",
+   "households": 375,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "DL건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경인로1024번길 21"
   },
   {
    "code": "A40372911",
    "name": "인천부개2(공단)",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19960911",
+   "households": 446,
+   "buildings": 4,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "풍창건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주남로 143"
   },
   {
    "code": "A40373112",
    "name": "인천부개5임대(공단)",
    "dong": "부개동",
-   "bjd": "2823710700"
+   "bjd": "2823710700",
+   "use_date": "19980618",
+   "households": 357,
+   "buildings": 3,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "풍창건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부개로 11"
   },
   {
    "code": "A10021147",
    "name": "e편한세상부평역센트럴파크",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20241129",
+   "buildings": 13,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "DL건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부영로 35"
   },
   {
    "code": "A10021910",
    "name": "건영캐스빌",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20020615",
+   "households": 142,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "건영건설",
+   "kind": "주상복합",
+   "road_address": "인천광역시 부평구 부흥로304번길 17"
   },
   {
    "code": "A10027255",
    "name": "래미안부평2단지",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20140929",
+   "households": 236,
+   "buildings": 2,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "삼성물산",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주남로10번길 11"
   },
   {
    "code": "A10027238",
    "name": "래미안부평아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20140929",
+   "households": 1145,
+   "buildings": 16,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "삼성물산",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주남로10번길 21"
   },
   {
    "code": "A10020841",
    "name": "미도 4차 아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "19860228",
+   "households": 140,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "가나안 건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평대로165번길 40"
   },
   {
    "code": "A10023452",
    "name": "부평 SK 뷰 해모로",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20230224",
+   "households": 1559,
+   "buildings": 17,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "SK, 한진중공업",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수천로 71"
   },
   {
    "code": "A40376305",
    "name": "부평 대림 아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "19891207",
+   "households": 1470,
+   "buildings": 10,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "대림건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부영로 196"
   },
   {
    "code": "A40376107",
    "name": "부평 동아1단지 아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "19860917",
+   "households": 2475,
+   "buildings": 17,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "동아건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평문화로 37"
   },
   {
    "code": "A40376206",
    "name": "부평 동아아파트2단지",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "19950509",
+   "households": 2128,
+   "buildings": 22,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "동아건설산업",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부흥로 246"
   },
   {
    "code": "A40383101",
    "name": "부평 신성미소지움아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20050616",
+   "households": 298,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "신성건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경인로 858"
   },
   {
    "code": "A40373904",
    "name": "부평 욱일 아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "19901019",
+   "households": 780,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "욱일주택",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부흥로243번길 39"
   },
   {
    "code": "A40373403",
    "name": "부평1동 대우 아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "19980828",
+   "households": 308,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "대우건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부흥로243번길 7"
   },
   {
    "code": "A40381801",
    "name": "부평1동 한국 아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "19981230",
+   "households": 180,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "청방건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부영로166번길 12"
   },
   {
    "code": "A40301002",
    "name": "부평LH1단지",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20120713",
+   "households": 297,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "(주)효성",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수로120번길 57"
   },
   {
    "code": "A40301001",
    "name": "부평두산위브아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20050225",
+   "households": 280,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "두산건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경원대로1344번길 8"
   },
   {
    "code": "A40370501",
    "name": "부평센트럴포레스트아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20120713",
+   "households": 704,
+   "buildings": 12,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "효성",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수로120번길 43"
   },
   {
    "code": "A10023431",
    "name": "부평역 한라비발디 트레비앙 아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20230717",
+   "households": 385,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "한라건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수북로 188"
   },
   {
    "code": "A10021106",
    "name": "부평역 해링턴플레이스",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20241129",
+   "households": 1909,
+   "buildings": 13,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "진흥기업(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수로 36"
   },
   {
    "code": "A10024519",
    "name": "부평역 화성파크드림",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20201130",
+   "households": 541,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)화성개발",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수로 80"
   },
   {
    "code": "A40381802",
    "name": "부평창보아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "19991030",
+   "households": 202,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "창보종합건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부영로166번길 16"
   },
   {
    "code": "A10020695",
    "name": "부평하우스토리어반그린",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20250327",
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "남광토건(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 동수북로50번길 32"
   },
   {
    "code": "A10025446",
    "name": "에코파인",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20181119",
+   "households": 174,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "우리종합건설",
+   "kind": "주상복합",
+   "road_address": "인천광역시 부평구 광장로24번길 34"
   },
   {
    "code": "A40301003",
    "name": "엠씨티",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20140120",
+   "households": 210,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "대양종합건설(주)",
+   "kind": "주상복합",
+   "road_address": "인천광역시 부평구 장제로 62"
   },
   {
    "code": "A10022301",
    "name": "유진마젤란주상복합",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20050323",
+   "households": 110,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "유진기업(주)",
+   "kind": "주상복합",
+   "road_address": "인천광역시 부평구 장제로 150"
   },
   {
    "code": "A10023081",
    "name": "인천부평우미린 더센트럴",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20230724",
+   "households": 438,
+   "buildings": 5,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "우미건설",
+   "kind": "주상복합",
+   "road_address": "인천광역시 부평구 부흥북로 89"
   },
   {
    "code": "A10023419",
    "name": "중앙하이츠프리미어부평아파트",
    "dong": "부평동",
-   "bjd": "2823710100"
+   "bjd": "2823710100",
+   "use_date": "20230724",
+   "households": 413,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "중앙하이츠",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로15번길 24"
   },
   {
    "code": "A40302003",
    "name": "금호이수마운트밸리",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20071123",
+   "households": 1367,
+   "buildings": 22,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "금호,이수건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로 344"
   },
   {
    "code": "A40377207",
    "name": "뉴서울산곡1차아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19891103",
+   "households": 565,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "뉴서울건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로264번길 33"
   },
   {
    "code": "A40383303",
    "name": "동원6차",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19890516",
+   "households": 348,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "동원건설주식회사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주로326번길 45"
   },
   {
    "code": "A40378104",
    "name": "부평 경남1차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19901222",
+   "households": 810,
+   "buildings": 7,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "경남기업",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로222번길 27"
   },
   {
    "code": "A40378202",
    "name": "부평 경남2차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19910712",
+   "households": 690,
+   "buildings": 8,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "경남기업(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로222번길 30"
   },
   {
    "code": "A40302002",
    "name": "부평 프리상뜨아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20040930",
+   "households": 335,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "위드종합건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로220번길 65"
   },
   {
    "code": "A40377603",
    "name": "부평2주구 현대아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19870521",
+   "households": 1496,
+   "buildings": 13,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "현대산업개발(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로 91"
   },
   {
    "code": "A40377702",
    "name": "부평3주구 현대아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19890930",
+   "households": 1200,
+   "buildings": 14,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "현대건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로 121"
   },
   {
    "code": "A40377111",
    "name": "부평경남3차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19921121",
+   "households": 916,
+   "buildings": 14,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "경남기업(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로272번길 76"
   },
   {
    "code": "A10023517",
    "name": "부평두산위브더파크",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20221129",
+   "buildings": 10,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "두산건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마곡로 14"
   },
   {
    "code": "A10025523",
    "name": "부평샬레아넬리스아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20190508",
+   "households": 266,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "화산건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로 238"
   },
   {
    "code": "A10023710",
    "name": "부평신일해피트리더루츠아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20220701",
+   "households": 1116,
+   "buildings": 12,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "신일건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 산곡로 31"
   },
   {
    "code": "A10024583",
    "name": "부평아이파크",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20201015",
+   "households": 256,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "현대산업개발",
+   "kind": "주상복합",
+   "road_address": "인천광역시 부평구 길주로364번길 9"
   },
   {
    "code": "A10022904",
    "name": "부평캐슬&더샵퍼스트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20231130",
+   "buildings": 12,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "롯데캐슬, 포스코enc",
+   "road_address": "인천광역시 부평구 산청로 60"
   },
   {
    "code": "A40377504",
    "name": "부평현대1단지",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19850930",
+   "households": 2204,
+   "buildings": 23,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "현대산업개발(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경원대로 1269"
   },
   {
    "code": "A40378303",
    "name": "산곡 경남4차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19940525",
+   "households": 776,
+   "buildings": 11,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "경남건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로206번길 18"
   },
   {
    "code": "A40377103",
    "name": "산곡 경남5차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19920228",
+   "households": 308,
+   "buildings": 3,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "경남기업",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로264번길 66"
   },
   {
    "code": "A40377206",
    "name": "산곡 뉴서울2차아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19910727",
+   "households": 498,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "뉴서울주택건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부흥로123번길 36"
   },
   {
    "code": "A40383705",
    "name": "산곡 무지개 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19910119",
+   "households": 330,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)서만건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로264번길 14"
   },
   {
    "code": "A40302001",
    "name": "산곡 신명스카이뷰아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20070510",
+   "households": 191,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "신명주택건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로 270"
   },
   {
    "code": "A40374901",
    "name": "산곡 우성4차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19910119",
+   "households": 494,
+   "buildings": 5,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "우성",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로123번길 46"
   },
   {
    "code": "A40383702",
    "name": "산곡 우성5차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19961219",
+   "households": 299,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "우성건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부흥로111번길 36"
   },
   {
    "code": "A40383708",
    "name": "산곡 한신휴 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20030125",
+   "households": 703,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "한신공영(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로220번길 13"
   },
   {
    "code": "A40374809",
    "name": "산곡 한양2단지 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19841115",
+   "households": 720,
+   "buildings": 21,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)한양건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로 287"
   },
   {
    "code": "A40377310",
    "name": "산곡 한화1차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19970311",
+   "households": 744,
+   "buildings": 10,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)한화건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로 361"
   },
   {
    "code": "A40377312",
    "name": "산곡 한화2차 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19991102",
+   "households": 1280,
+   "buildings": 19,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)한화건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로 361"
   },
   {
    "code": "A40383304",
    "name": "산곡1차현대",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19991113",
+   "households": 384,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "현대",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로269번길 15"
   },
   {
    "code": "A40383301",
    "name": "산곡2차현대",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20011114",
+   "households": 199,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "고려산업개발(두산산업개발)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로269번길 55-5"
   },
   {
    "code": "A40378505",
    "name": "산곡5차현대아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19931120",
+   "households": 1161,
+   "buildings": 9,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "현대산업개발(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로 260"
   },
   {
    "code": "A40383604",
    "name": "산곡7차 한양아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19920828",
+   "households": 320,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)한양",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로 231"
   },
   {
    "code": "A40383601",
    "name": "산곡8차 한양 아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19930924",
+   "households": 208,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)한양",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로272번길 20"
   },
   {
    "code": "A10019946",
    "name": "산곡솔마루아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20260818",
+   "households": 400,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "신동아건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 산청로17번길 67"
   },
   {
    "code": "A40302004",
    "name": "산곡푸르지오",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20111025",
+   "households": 717,
+   "buildings": 7,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "대우건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로 269"
   },
   {
    "code": "A40302005",
    "name": "삼보",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19851106",
+   "households": 295,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "삼보건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로 288"
   },
   {
    "code": "A10023987",
    "name": "쌍용더플래티넘부평아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "20220825",
+   "households": 811,
+   "buildings": 10,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "쌍용건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로287번길 25"
   },
   {
    "code": "A40378406",
    "name": "우성1.2.3차아파트",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19890828",
+   "households": 1980,
+   "buildings": 16,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "(주)우성건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부영로 165"
   },
   {
    "code": "A40383501",
    "name": "한신(137-8)",
    "dong": "산곡동",
-   "bjd": "2823710300"
+   "bjd": "2823710300",
+   "use_date": "19850710",
+   "households": 542,
+   "buildings": 4,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "한신공영",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원적로416번길 20"
   },
   {
    "code": "A40309004",
    "name": "광명12차",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "19900702",
+   "households": 456,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "광명주택",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 후정동로 63"
   },
   {
    "code": "A10021735",
    "name": "동남아파트",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "19891207",
+   "households": 138,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "동남건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 후정동로25번길 3-10"
   },
   {
    "code": "A10023502",
    "name": "부평삼산신원아침도시",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20230724",
+   "households": 346,
+   "buildings": 4,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "신원종합개발",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 후정로 33"
   },
   {
    "code": "A40309101",
    "name": "부평삼산엠코타운",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20070814",
+   "households": 708,
+   "buildings": 9,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)엠코",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 후정로 7"
   },
   {
    "code": "A10023424",
    "name": "브라운스톤 부평",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20230217",
+   "households": 726,
+   "buildings": 7,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "이수건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 후정로 8"
   },
   {
    "code": "A40391301",
    "name": "삼산3휴먼시아(임대)",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20100622",
+   "households": 870,
+   "buildings": 11,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "신일건업",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 영성동로18번길 19"
   },
   {
    "code": "A40309005",
    "name": "삼산미래타운1단지",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20000607",
+   "households": 608,
+   "buildings": 7,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "대한주택공사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평북로 431"
   },
   {
    "code": "A40309010",
    "name": "삼산미래타운3단지",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20000706",
+   "households": 946,
+   "buildings": 12,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "(주)한양",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평북로 463"
   },
   {
    "code": "A40309003",
    "name": "삼산벽산블루밍",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20051222",
+   "households": 412,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)벽산",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 후정동로 12"
   },
   {
    "code": "A40309016",
    "name": "삼산삼보아파트",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "19901120",
+   "households": 630,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "삼보주택개발(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 후정동로47번길 4"
   },
   {
    "code": "A40309012",
    "name": "삼산신성미소지움",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20050503",
+   "households": 1030,
+   "buildings": 14,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "신성건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 수변로 334"
   },
   {
    "code": "A40309002",
    "name": "삼산임광그대가",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20081128",
+   "households": 393,
+   "buildings": 9,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "임광토건",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 영성서로 10"
   },
   {
    "code": "A40309007",
    "name": "삼산주공미래타운2단지 아파트",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20000812",
+   "households": 684,
+   "buildings": 6,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "동성종합건설 외",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평북로 432"
   },
   {
    "code": "A40309011",
    "name": "삼산주공미래타운4단지",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20000920",
+   "households": 968,
+   "buildings": 10,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "KT",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 영성중로 57"
   },
   {
    "code": "A40309006",
    "name": "삼산주공미래타운5단지",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20000506",
+   "households": 620,
+   "buildings": 9,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "(주)한양",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 영성중로 16"
   },
   {
    "code": "A40309015",
    "name": "삼산타운1단지아파트",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20050608",
+   "households": 1873,
+   "buildings": 20,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "송촌, 남양, 신일건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 굴포로 105"
   },
   {
    "code": "A40309014",
    "name": "삼산타운2단지아파트",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20051021",
+   "households": 1622,
+   "buildings": 22,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "두산건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 수변로 333"
   },
   {
    "code": "A40309008",
    "name": "삼산타운6단지",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20040804",
+   "households": 784,
+   "buildings": 10,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "LH공사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 체육관로 57"
   },
   {
    "code": "A40309013",
    "name": "삼산타운7단지",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20040817",
+   "households": 1314,
+   "buildings": 15,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "대한주택공사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 체육관로 27"
   },
   {
    "code": "A40309017",
    "name": "삼산현대",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "19950517",
+   "households": 330,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "현대산업개발",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평북로 407"
   },
   {
    "code": "A40309018",
    "name": "서해그랑블",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20110721",
+   "households": 454,
+   "buildings": 4,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "서해건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 영성동로18번길 20"
   },
   {
    "code": "A40375202",
    "name": "인천삼산(공단)",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "19910826",
+   "households": 1972,
+   "buildings": 8,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "대우건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 평천로 447"
   },
   {
    "code": "A40375703",
    "name": "인천삼산4(공단)",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20040714",
+   "households": 1696,
+   "buildings": 15,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "한라건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 체육관로 111"
   },
   {
    "code": "A40309009",
    "name": "행복한마을삼산서해그랑블",
    "dong": "삼산동",
-   "bjd": "2823710500"
+   "bjd": "2823710500",
+   "use_date": "20040802",
+   "households": 822,
+   "buildings": 12,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "(주)서해종합건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 굴포로 158"
   },
   {
    "code": "A10023810",
    "name": "더샵부평센트럴시티",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20220502",
+   "households": 5678,
+   "buildings": 28,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "포스코",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 열우물로 90"
   },
   {
    "code": "A40375901",
    "name": "동암 신동아 아파트",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20000909",
+   "households": 1690,
+   "buildings": 17,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "신동아건설(주), (주)창보종합건설, 백영건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 아트센터로 118"
   },
   {
    "code": "A40313001",
    "name": "부평금호어울림",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20080619",
+   "households": 290,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "금호건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경원대로1110번길 20"
   },
   {
    "code": "A40313003",
    "name": "브라운스톤백운",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20140625",
+   "households": 261,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "이수건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로 43-20"
   },
   {
    "code": "A10021815",
    "name": "비버리씨티관리",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20140919",
+   "households": 143,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "(주)온누리종합건설",
+   "kind": "주상복합",
+   "road_address": "인천광역시 부평구 열우물로25번길 14-3"
   },
   {
    "code": "A10024310",
    "name": "서희스타힐스 부평센트럴 아파트",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20210430",
+   "households": 571,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "서희건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 상정로 41"
   },
   {
    "code": "A40313002",
    "name": "십정 대주파크빌 아파트",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20011124",
+   "households": 312,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "대주건설(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 마장로 49"
   },
   {
    "code": "A40384303",
    "name": "십정동보아파트",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "19980722",
+   "households": 207,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "동보산업개발",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 상정로 11"
   },
   {
    "code": "A40384402",
    "name": "십정백영2차",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "19970506",
+   "households": 206,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "백영건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경원대로 1086"
   },
   {
    "code": "A40313104",
    "name": "십정주공뜨란채",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20050720",
+   "households": 920,
+   "buildings": 12,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "대한토지주택공사",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 이규보로 79"
   },
   {
    "code": "A40384301",
    "name": "십정한국",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "19980106",
+   "households": 194,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "한국건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 이규보로95번길 24"
   },
   {
    "code": "A10023192",
    "name": "힐스테이트 부평아파트",
    "dong": "십정동",
-   "bjd": "2823710200"
+   "bjd": "2823710200",
+   "use_date": "20230607",
+   "households": 1409,
+   "buildings": 9,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "현대건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 경원대로 1192"
   },
   {
    "code": "A40376402",
    "name": "일신 주공 아파트",
    "dong": "일신동",
-   "bjd": "2823710800"
+   "bjd": "2823710800",
+   "use_date": "19951120",
+   "households": 967,
+   "buildings": 12,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "두진,동신",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 항동로75번길 11"
   },
   {
    "code": "A40376001",
    "name": "일신풍림아파트",
    "dong": "일신동",
-   "bjd": "2823710800"
+   "bjd": "2823710800",
+   "use_date": "19951103",
+   "households": 750,
+   "buildings": 10,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "풍림산업(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 일신로14번길 23"
   },
   {
    "code": "A10022927",
    "name": "e편한세상 부평 그랑힐스",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "20241230",
+   "buildings": 31,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "DL E&C",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 산청로 97"
   },
   {
    "code": "A10021979",
    "name": "동양아파트",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19821216",
+   "households": 200,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "알수없음 ",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로417번길 35"
   },
   {
    "code": "A10022453",
    "name": "미도6차아파트",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19880202",
+   "households": 222,
+   "buildings": 3,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "미도",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주로494번길 50"
   },
   {
    "code": "A40385806",
    "name": "미도7",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19890227",
+   "households": 384,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)가나안 진흥 건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원길로24번길 5"
   },
   {
    "code": "A40376510",
    "name": "부평금호타운",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19980206",
+   "households": 2539,
+   "buildings": 24,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "금호건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 안남로 272"
   },
   {
    "code": "A40385805",
    "name": "부평삼익",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19861120",
+   "households": 375,
+   "buildings": 2,
+   "heating": "지역난방",
+   "hall": "복도식",
+   "builder": "삼익주택",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평대로167번길 43"
   },
   {
    "code": "A40385803",
    "name": "청천 무지개",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19930326",
+   "households": 220,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "서만건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 부평북로 123"
   },
   {
    "code": "A40385702",
    "name": "청천 우림필유",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "20050927",
+   "households": 209,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "우림산업개발",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 세월천로25번길 43"
   },
   {
    "code": "A40385807",
    "name": "청천광명",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19951024",
+   "households": 418,
+   "buildings": 4,
+   "heating": "개별난방",
+   "hall": "혼합식",
+   "builder": "(주)광명주택",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 평천로153번길 13"
   },
   {
    "code": "A40385804",
    "name": "청천대진",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19850529",
+   "households": 340,
+   "buildings": 6,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)대진건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 원길로 12"
   },
   {
    "code": "A40303001",
    "name": "청천미가로",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "20061115",
+   "households": 170,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "(주)지구종합건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주로 491"
   },
   {
    "code": "A40385808",
    "name": "청천쌍용",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19900922",
+   "households": 510,
+   "buildings": 4,
+   "heating": "지역난방",
+   "hall": "혼합식",
+   "builder": "쌍용건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 길주로494번길 12"
   },
   {
    "code": "A40385301",
    "name": "청천영진아파트",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19950707",
+   "households": 196,
+   "buildings": 1,
+   "heating": "개별난방",
+   "hall": "복도식",
+   "builder": "(주) 영진주택",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 청중로 81"
   },
   {
    "code": "A10024609",
    "name": "청천우민늘푸른아파트",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "20201006",
+   "households": 341,
+   "buildings": 5,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "우민산업개발(주)",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 평천로141번길 11"
   },
   {
    "code": "A40303101",
    "name": "청천인향",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19940110",
+   "households": 266,
+   "buildings": 2,
+   "heating": "개별난방",
+   "hall": "계단식",
+   "builder": "인향건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 청안로 8"
   },
   {
    "code": "A40376609",
    "name": "청천푸르지오아파트",
    "dong": "청천동",
-   "bjd": "2823710400"
+   "bjd": "2823710400",
+   "use_date": "19980620",
+   "households": 2257,
+   "buildings": 23,
+   "heating": "지역난방",
+   "hall": "계단식",
+   "builder": "(주)대우건설",
+   "kind": "아파트",
+   "road_address": "인천광역시 부평구 세월천로 16"
   }
  ]
 }

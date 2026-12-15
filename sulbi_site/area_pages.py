@@ -14,6 +14,10 @@ from pathlib import Path
 from roman import slugify
 
 MIN_COMPLEXES = 3
+# 단지 기본정보(준공 연도·세대수)를 페이지에 쓸지. 공공데이터 서버가 불안정해 지금은 단지 목록만 사용합니다.
+# 나중에 fetch_areas.py --basic 으로 다 받은 뒤 True 로 바꾸면 준공·세대·연식 안내가 자동으로 붙습니다.
+USE_BASIC_INFO = False
+BASIC_KEYS = ("use_date", "households", "buildings", "heating", "hall", "builder", "kind", "road_address")
 MAX_AREA_SIMILARITY = 0.30
 ERAS = [  # (시작, 끝, 이름, 설명)
     (0, 1994, "1994년 이전",
@@ -45,7 +49,10 @@ def load_areas(data_dir: Path) -> list[dict]:
     for a in json.loads(config_path.read_text(encoding="utf-8")):
         path = data_dir / "areas" / f'{a["slug"]}.json'
         if path.exists():
-            out.append({**a, **json.loads(path.read_text(encoding="utf-8")), "short": a.get("short", a["name"])})
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if not USE_BASIC_INFO:
+                data["complexes"] = [{k: v for k, v in c.items() if k not in BASIC_KEYS} for c in data["complexes"]]
+            out.append({**a, **data, "short": a.get("short", a["name"])})
     return out
 
 

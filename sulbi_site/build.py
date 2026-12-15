@@ -682,7 +682,7 @@ def print_report(report: Report) -> None:
         print(f"  단지 {__import__('area_pages').MIN_COMPLEXES}개 미만이라 제외한 동: {a.skipped_small}개, "
               f"다른 동과 너무 비슷해 제외: {len(a.skipped_similar)}개")
         if not a.with_basic:
-            print("  ※ 단지 기본정보 API 활용신청 후 fetch_areas.py 를 다시 실행하면 준공 연도·세대수가 채워집니다.")
+            print("  ※ 준공 연도·세대수는 사용하지 않음 (area_pages.USE_BASIC_INFO = False)")
     if report.similar:
         print(f"\n[경고] 본문이 너무 비슷한 지역 페이지 (기준 {MAX_SIMILARITY:.0%}):")
         for a, b, s in report.similar:
