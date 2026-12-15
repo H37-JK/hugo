@@ -16,6 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -45,10 +46,10 @@ class QuotaExceeded(Exception):
     """오늘 호출 한도(개발계정 5,000건)를 다 씀."""
 
 
-def call(url: str, key: str, **params) -> dict:
+def call(url: str, key: str, tries: int = 5, **params) -> dict:
     query = urllib.parse.urlencode({"serviceKey": key, "_type": "json", **params})
     last = None
-    for attempt in range(5):
+    for attempt in range(tries):
         try:
             with urllib.request.urlopen(f"{url}?{query}", timeout=30) as r:
                 text = r.read().decode("utf-8", "replace")
@@ -115,7 +116,7 @@ BASIC_FIELDS = {          # API 필드 → 저장 이름
 
 
 def basic_info(key: str, kapt_code: str) -> dict:
-    resp = call(BASIC_URL, key, kaptCode=kapt_code)
+    resp = call(BASIC_URL, key, tries=4, kaptCode=kapt_code)
     body = resp.get("body") or {}
     item = body.get("item") or (items_of(resp) or [{}])[0]
     out = {dst: item.get(src) for src, dst in BASIC_FIELDS.items() if str(item.get(src) or "").strip()}
@@ -141,19 +142,37 @@ def fetch_area(key: str, area: dict, basic_ok: list[bool]) -> dict:
         c = {"code": code, "name": it["kaptName"].strip(), "dong": dong, "bjd": it.get("bjdCode")}
         prev = cached.get(code, {})
         c.update({k: v for k, v in prev.items() if k in BASIC_FIELDS.values()})
-        if basic_ok[0] and "use_date" not in c:
-            try:
-                c.update(basic_info(key, code))
-                time.sleep(0.05)
-            except NotRegistered:
-                basic_ok[0] = False
-                print("  ! 단지 기본정보 API 활용신청이 안 되어 있어 목록만 저장합니다.")
-            except QuotaExceeded:
-                basic_ok[0] = False
-                print("  ! 오늘 기본정보 호출 한도를 다 썼습니다. 내일 다시 실행하면 이어서 받습니다.")
-            except RuntimeError as ex:
-                print(f"  ! {c['name']} 기본정보 실패, 다음 실행 때 다시 시도: {ex}")
         complexes.append(c)
+
+    todo = [c for c in complexes if "use_date" not in c] if basic_ok[0] else []
+    failed = 0
+
+    def one(c):
+        if not basic_ok[0]:
+            return c, None
+        try:
+            return c, basic_info(key, c["code"])
+        except NotRegistered:
+            basic_ok[0] = False
+            return c, "unregistered"
+        except QuotaExceeded:
+            basic_ok[0] = False
+            return c, "quota"
+        except RuntimeError:
+            return c, "failed"
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        for c, result in pool.map(one, todo):
+            if isinstance(result, dict):
+                c.update(result)
+            elif result == "failed":
+                failed += 1
+            elif result == "unregistered":
+                print("  ! 단지 기본정보 API 활용신청이 안 되어 있어 목록만 저장합니다.", flush=True)
+            elif result == "quota":
+                print("  ! 오늘 기본정보 호출 한도를 다 썼습니다. 내일 다시 실행하면 이어서 받습니다.", flush=True)
+    if failed:
+        print(f"  ! 기본정보 {failed}건 실패 (다음 실행 때 다시 시도)", flush=True)
 
     complexes.sort(key=lambda c: (c["dong"], c["name"]))
     data = {"slug": area["slug"], "code": area["code"], "sido": area["sido"], "name": area["name"],
@@ -161,7 +180,7 @@ def fetch_area(key: str, area: dict, basic_ok: list[bool]) -> dict:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     with_basic = sum(1 for c in complexes if "use_date" in c)
-    print(f'  {area["sido"]} {area["name"]}: 단지 {len(complexes)}개 (기본정보 {with_basic}개)')
+    print(f'  {area["sido"]} {area["name"]}: 단지 {len(complexes)}개 (기본정보 {with_basic}개)', flush=True)
     return data
 
 
@@ -192,7 +211,10 @@ def main(argv: list[str]) -> int:
     targets = [a for a in config if not argv or a["slug"] in argv]
     basic_ok = [True]
     for area in targets:
-        fetch_area(key, area, basic_ok)
+        try:
+            fetch_area(key, area, basic_ok)
+        except RuntimeError as ex:      # 일시적인 연결 끊김: 이 지역은 건너뛰고 다음 실행 때 다시
+            print(f'  ! {area["name"]} 건너뜀 (다음 실행 때 다시): {ex}', flush=True)
         time.sleep(0.3)
     return 0
 

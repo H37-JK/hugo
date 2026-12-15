@@ -128,6 +128,16 @@ def era_block(b, complexes: list[dict], place: str) -> str:
     return f'<section class="sec sec-tint"><div class="wrap narrow"><h2>{b.e(place)} 아파트 연식별로 자주 보는 교체</h2><ul class="eras">{items}</ul></div></section>'
 
 
+def era_summary(b, complexes: list[dict], hub_href: str, area_name: str) -> str:
+    """동 페이지용: 연식별 단지 수만 (안내 문장은 시군구 페이지에 한 번만 둬서 동마다 같은 문장이 반복되지 않게)."""
+    eras = era_counts(complexes)
+    if not eras:
+        return ""
+    chips = "".join(f'<span class="area">{b.e(label)} 준공 <small>{n}</small></span>' for label, _, n in eras)
+    return (f'<h3 class="mt">연식별 단지 수</h3><div class="area-list">{chips}</div>'
+            f'<p class="source">연식마다 자주 생기는 교체 사례는 <a href="{hub_href}">{b.e(area_name)} 페이지</a>에 정리해 두었습니다.</p>')
+
+
 def source_note(b, area: dict) -> str:
     return (f'<p class="source">단지 정보 출처: 국토교통부 공동주택관리정보시스템(K-apt) 공공데이터, '
             f'{b.e(area.get("fetched", ""))} 기준. K-apt에 등록되지 않은 빌라·단독주택도 출장합니다.</p>')
@@ -149,8 +159,8 @@ def dong_page(b, site, area, dong, complexes, slug, links_html):
   <h2>{e(dong)} 아파트 단지 ({len(complexes)}곳)</h2>
   {complex_table(b, complexes)}
   {source_note(b, area)}
-</div></section>
-{era_block(b, complexes, dong)}"""
+  {era_summary(b, complexes, f'/areas/{area["slug"]}/', area["name"])}
+</div></section>"""
     main = f"""
 <section class="page-hero"><div class="wrap narrow">
   {b.breadcrumb(site, [("홈", "/"), ("출장 지역", "/areas/"), (area["name"], f'/areas/{area["slug"]}/'), (dong, None)])}
