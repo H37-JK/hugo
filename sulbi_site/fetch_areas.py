@@ -25,7 +25,7 @@ OUT_DIR = ROOT / "data" / "areas"
 
 LIST_URL = "https://apis.data.go.kr/1613000/AptListService4/getSigunguAptList4"
 SIDO_URL = "https://apis.data.go.kr/1613000/AptListService4/getSidoAptList4"
-BASIC_URL = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusBassInfoV5"
+BASIC_URL = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6"
 
 
 def service_key() -> str:
@@ -118,7 +118,13 @@ def basic_info(key: str, kapt_code: str) -> dict:
     resp = call(BASIC_URL, key, kaptCode=kapt_code)
     body = resp.get("body") or {}
     item = body.get("item") or (items_of(resp) or [{}])[0]
-    return {dst: item.get(src) for src, dst in BASIC_FIELDS.items() if item.get(src) not in (None, "")}
+    out = {dst: item.get(src) for src, dst in BASIC_FIELDS.items() if str(item.get(src) or "").strip()}
+    for k in ("households", "buildings"):
+        try:
+            out[k] = int(float(out[k]))
+        except (KeyError, TypeError, ValueError):
+            out.pop(k, None)
+    return out
 
 
 def fetch_area(key: str, area: dict, basic_ok: list[bool]) -> dict:
