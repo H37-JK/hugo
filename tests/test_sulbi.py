@@ -1,4 +1,5 @@
 import copy
+import json
 import sys
 import unittest
 from datetime import datetime
@@ -8,11 +9,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sulbi_site"))
 import build  # noqa: E402
 
 NOW = datetime(2026, 12, 15, 9, tzinfo=build.KST)
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "sulbi"
+
+
+def fixture(name):
+    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
 class SulbiTest(unittest.TestCase):
     def setUp(self):
-        self.site, self.regions, self.cases = build.load_data()
+        # 실제 site.json + 예시 지역·사례(테스트 전용 fixture)
+        self.site, _, _ = build.load_data()
+        self.regions, self.cases = fixture("regions.json"), fixture("cases.json")
+        build.validate(self.site, self.regions, self.cases)
 
     def render(self, site=None, regions=None, cases=None):
         return build.render(site or self.site, regions or self.regions,
@@ -67,8 +76,6 @@ class SulbiTest(unittest.TestCase):
     def test_deploy_allowed_once_data_is_real(self):
         site = copy.deepcopy(self.site)
         site.update(phone="010-1234-5678", base_url="https://real.pages.dev", cf_project="real")
-        for s in site["services"]:
-            s["prices_example"] = False
         regions = [{**r, "example": False} for r in self.regions]
         cases = [{**c, "example": False} for c in self.cases]
         self.assertEqual(build.deploy_blockers(site, regions, cases), [])
@@ -92,6 +99,19 @@ class SulbiTest(unittest.TestCase):
         self.assertIn('content="noindex', files["/404.html"])
         self.assertNotIn("404", files["/sitemap.xml"])
 
+
+    def test_real_data_is_deployable_without_cases(self):
+        site, regions, cases = build.load_data()
+        self.assertEqual(build.deploy_blockers(site, regions, cases), [])
+        files, report = build.render(site, regions, cases, now=NOW)
+        self.assertEqual(report.ready, [])
+        self.assertNotIn("/cases/", files)
+        self.assertNotIn('href="/cases/"', files["/"])
+        self.assertNotIn("/cases/", files["/sitemap.xml"])
+
+    def test_no_price_table(self):
+        files, _ = self.render()
+        self.assertNotIn('class="price"', files["/services/toilet/"])
 
 if __name__ == "__main__":
     unittest.main()

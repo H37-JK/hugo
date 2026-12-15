@@ -144,10 +144,6 @@ p{margin:0 0 10px}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gallery figure{margin:0}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
-.price{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.price th,.price td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
-.price th{font-weight:600;width:55%}
-.price td{font-weight:800;color:var(--brand-d)}
 .note{color:var(--muted);font-size:.92rem;margin-top:12px}
 .faq details{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px;background:#fff}
 .faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;position:relative;padding-right:24px}

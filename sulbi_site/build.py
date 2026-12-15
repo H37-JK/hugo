@@ -137,7 +137,6 @@ def deploy_blockers(site: dict, regions: list[dict], cases: list[dict]) -> list[
         blockers.append("site.json phone 이 예시 번호입니다")
     if "YOUR-" in site["base_url"] or "YOUR-" in site["cf_project"]:
         blockers.append("site.json base_url / cf_project 를 실제 값으로 바꾸세요")
-    blockers += [f"서비스 '{s['name']}' 가격표가 예시입니다 (prices_example)" for s in site["services"] if s.get("prices_example")]
     blockers += [f"지역 '{r['full_name']}' 이 예시 문안입니다 (example)" for r in regions if r.get("example")]
     blockers += [f"사례 '{c['slug']}' 가 예시입니다 (example)" for c in cases if c.get("example")]
     return blockers
@@ -224,7 +223,7 @@ def service_card(s: dict) -> str:
     return (f'<a class="svc-card" href="/services/{s["slug"]}/">'
             f'<div class="svc-img">{img(s["hero"], s["name"] + " 작업 사진")}</div>'
             f'<div class="svc-body"><div class="svc-ico">{icon(s["icon"])}</div><h3>{e(s["name"])}</h3>'
-            f'<p>{e(s["short"])}</p><span class="more">과정·비용 보기 →</span></div></a>')
+            f'<p>{e(s["short"])}</p><span class="more">작업 과정 보기 →</span></div></a>')
 
 
 def area_chips(regions: list[dict], ready: set[str], current: str | None = None) -> str:
@@ -266,6 +265,10 @@ def shell(site: dict, page: Page) -> str:
     url = base + page.path
     og_img = f'<meta property="og:image" content="{e(base)}/images/{e(page.og_image)}">' if page.og_image else ""
     nav = "".join(f'<a href="/services/{s["slug"]}/">{e(s["name"])}</a>' for s in site["services"])
+    has_cases = site.get("_has_cases", False)
+    case_nav = '<a href="/cases/">시공 사례</a>' if has_cases else ""
+    rss_link = (f'<link rel="alternate" type="application/rss+xml" title="{e(site["brand"])} 시공 사례" href="{e(base)}/rss.xml">'
+                if has_cases else "")
     kakao = (f'<a class="bar-kakao" href="{e(site["kakao"])}" rel="nofollow noopener" target="_blank">{icon("chat")}카톡 상담</a>'
              if site.get("kakao") else "")
     biz = site.get("business", {})
@@ -286,7 +289,7 @@ def shell(site: dict, page: Page) -> str:
 <meta property="og:url" content="{e(url)}">
 <meta property="og:locale" content="ko_KR">
 {og_img}
-<link rel="alternate" type="application/rss+xml" title="{e(site["brand"])} 시공 사례" href="{e(base)}/rss.xml">
+{rss_link}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 {page.head_extra}
@@ -295,7 +298,7 @@ def shell(site: dict, page: Page) -> str:
 <header class="top">
   <div class="wrap top-inner">
     <a class="logo" href="/"><span class="logo-mark">{icon("faucet")}</span><span><b>{e(site["brand"])}</b><small>{e(site["tagline"])}</small></span></a>
-    <nav class="menu">{nav}<a href="/cases/">시공 사례</a><a href="/#areas">출장 지역</a></nav>
+    <nav class="menu">{nav}{case_nav}<a href="/#areas">출장 지역</a></nav>
     <a class="top-call" href="tel:{e(site["phone"])}">{icon("phone")}<span>{e(site["phone"])}</span></a>
   </div>
 </header>
@@ -305,7 +308,7 @@ def shell(site: dict, page: Page) -> str:
 <footer class="foot">
   <div class="wrap foot-inner">
     <div><b>{e(site["brand"])}</b><p>{e(site["tagline"])} · 전화 {e(site["phone"])}</p>{f"<p>{biz_line}</p>" if biz_line else ""}</div>
-    <nav>{nav}<a href="/cases/">시공 사례</a><a href="/sitemap.xml">사이트맵</a><a href="/rss.xml">RSS</a></nav>
+    <nav>{nav}{case_nav}<a href="/sitemap.xml">사이트맵</a>{'<a href="/rss.xml">RSS</a>' if has_cases else ''}</nav>
   </div>
 </footer>
 <div class="bar"><a class="bar-call" href="tel:{e(site["phone"])}">{icon("phone")}전화 상담</a>{kakao}</div>
@@ -348,7 +351,7 @@ def home_page(site, regions, ready, cases, region_by, service_by) -> Page:
 </div></section>
 {f'<section class="sec"><div class="wrap"><div class="sec-head"><h2>최근 시공 사례</h2><a class="link" href="/cases/">전체 보기 →</a></div><div class="case-grid">{recent}</div></div></section>' if recent else ''}
 <section class="sec sec-tint" id="areas"><div class="wrap">
-  <div class="sec-head"><h2>출장 지역</h2><p>밑줄이 있는 지역은 그 지역 시공 사례와 출장 정보를 따로 정리해 두었습니다.</p></div>
+  <div class="sec-head"><h2>출장 지역</h2><p>{"밑줄이 있는 지역은 그 지역 시공 사례와 출장 정보를 따로 정리해 두었습니다." if ready else "아래 지역으로 출장합니다. 다른 지역도 전화로 문의해 주세요."}</p></div>
   {area_chips(regions, ready)}
 </div></section>
 <section class="band"><div class="wrap band-inner"><div><h2>사진 한 장이면 견적이 빨라요</h2><p>변기·수전·세면대 전체가 보이게 찍어 보내 주세요.</p></div>{cta_buttons(site, light=True)}</div></section>
@@ -368,7 +371,6 @@ def home_page(site, regions, ready, cases, region_by, service_by) -> Page:
 def service_page(site, s, regions, ready, cases, region_by, service_by) -> Page:
     s_cases = [c for c in cases if c["service"] == s["slug"]]
     gallery = "".join(f'<figure>{img(p, s["name"] + " 작업 사진")}</figure>' for p in s.get("gallery", []))
-    prices = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in s["price_rows"])
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in s["faq"])
     case_html = "".join(case_card(c, region_by, service_by) for c in s_cases[:6])
     others = "".join(f'<a class="mini-svc" href="/services/{o["slug"]}/">{icon(o["icon"])}{e(o["name"])}</a>'
@@ -394,9 +396,8 @@ def service_page(site, s, regions, ready, cases, region_by, service_by) -> Page:
 </div></section>
 {f'<section class="sec"><div class="wrap"><h2>작업 사진</h2><div class="gallery">{gallery}</div></div></section>' if gallery else ''}
 <section class="sec sec-tint"><div class="wrap narrow">
-  <h2>비용 안내</h2>
-  <table class="price">{prices}</table>
-  <p class="note">{e(s["price_note"])}</p>
+  <h2>견적 안내</h2>
+  <p>{e(s["price_note"])}</p>
 </div></section>
 <section class="sec"><div class="wrap narrow"><h2>자주 묻는 질문</h2><div class="faq">{faq}</div></div></section>
 {f'<section class="sec sec-tint"><div class="wrap"><h2>{e(s["name"])} 시공 사례</h2><div class="case-grid">{case_html}</div></div></section>' if case_html else ''}
@@ -410,7 +411,7 @@ def service_page(site, s, regions, ready, cases, region_by, service_by) -> Page:
            "areaServed": [r["full_name"] for r in regions]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]}]
-    return Page(f'/services/{s["slug"]}/', f'{s["name"]} 과정과 비용 안내 | {site["brand"]}', s["summary"][:150],
+    return Page(f'/services/{s["slug"]}/', f'{s["name"]} 작업 과정 안내 | {site["brand"]}', s["summary"][:150],
                 body + "".join(jsonld(x) for x in ld), og_image=s["hero"])
 
 
@@ -422,7 +423,7 @@ def region_page(site, r, r_cases, regions, ready, region_by, service_by) -> tupl
     neighbors = [region_by[n] for n in r.get("neighbors", [])]
     near = "".join(f'<a class="area area-link" href="/areas/{n["slug"]}/">{e(n["group"])} {e(n["name"])}</a>' if n["slug"] in ready
                    else f'<span class="area">{e(n["group"])} {e(n["name"])}</span>' for n in neighbors)
-    svc = "".join(f'<a class="mini-svc" href="/services/{s["slug"]}/">{icon(s["icon"])}{e(s["name"])} 과정·비용</a>' for s in site["services"])
+    svc = "".join(f'<a class="mini-svc" href="/services/{s["slug"]}/">{icon(s["icon"])}{e(s["name"])} 작업 과정</a>' for s in site["services"])
     main = f"""
 <section class="page-hero"><div class="wrap narrow">
   {breadcrumb(site, [("홈", "/"), ("출장 지역", "/#areas"), (name, None)])}
@@ -476,7 +477,7 @@ def case_page(site, c, region_by, service_by, ready) -> Page:
 <section class="sec"><div class="wrap narrow">
   <div class="case-photos">{"".join(f"<figure>{img(p, c['title'] + f' 사진 {i}', eager=i == 1)}</figure>" for i, p in enumerate(photos, 1))}</div>
   <dl class="case-detail">{"".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in rows if v)}</dl>
-  <div class="other-svc"><a class="mini-svc" href="/services/{s["slug"]}/">{icon(s["icon"])}{e(s["name"])} 과정·비용 보기</a><a class="mini-svc" href="/cases/">다른 사례 보기</a></div>
+  <div class="other-svc"><a class="mini-svc" href="/services/{s["slug"]}/">{icon(s["icon"])}{e(s["name"])} 작업 과정 보기</a><a class="mini-svc" href="/cases/">다른 사례 보기</a></div>
   {cta_buttons(site)}
 </div></section>
 """
@@ -604,6 +605,7 @@ def render(site, regions, cases, *, now: datetime | None = None) -> tuple[dict[s
         if score > MAX_SIMILARITY:
             report.similar.append((a, b, score))
 
+    site = {**site, "_has_cases": bool(cases)}
     files = {p.path: shell(site, p) for p in pages}
     files["/sitemap.xml"] = sitemap(site, pages, today)
     files["/rss.xml"] = rss(site, cases, region_by, service_by, now)
