@@ -244,6 +244,13 @@ def area_chips(regions: list[dict], ready: set[str], current: str | None = None)
     return f'<div class="areas">{"".join(out)}</div>'
 
 
+def area_block(site: dict, regions: list[dict], ready: set[str]) -> str:
+    if site.get("_areas"):
+        import area_pages
+        return area_pages.area_nav(sys.modules[__name__], site["_areas"])
+    return area_chips(regions, ready)
+
+
 # ───────────────────────── 페이지 ─────────────────────────
 
 @dataclass
@@ -298,7 +305,7 @@ def shell(site: dict, page: Page) -> str:
 <header class="top">
   <div class="wrap top-inner">
     <a class="logo" href="/"><span class="logo-mark">{icon("faucet")}</span><span><b>{e(site["brand"])}</b><small>{e(site["tagline"])}</small></span></a>
-    <nav class="menu">{nav}{case_nav}<a href="/#areas">출장 지역</a></nav>
+    <nav class="menu">{nav}{case_nav}<a href="{'/areas/' if site.get('_areas') else '/#areas'}">출장 지역</a></nav>
     <a class="top-call" href="tel:{e(site["phone"])}">{icon("phone")}<span>{e(site["phone"])}</span></a>
   </div>
 </header>
@@ -351,8 +358,8 @@ def home_page(site, regions, ready, cases, region_by, service_by) -> Page:
 </div></section>
 {f'<section class="sec"><div class="wrap"><div class="sec-head"><h2>최근 시공 사례</h2><a class="link" href="/cases/">전체 보기 →</a></div><div class="case-grid">{recent}</div></div></section>' if recent else ''}
 <section class="sec sec-tint" id="areas"><div class="wrap">
-  <div class="sec-head"><h2>출장 지역</h2><p>{"밑줄이 있는 지역은 그 지역 시공 사례와 출장 정보를 따로 정리해 두었습니다." if ready else "아래 지역으로 출장합니다. 다른 지역도 전화로 문의해 주세요."}</p></div>
-  {area_chips(regions, ready)}
+  <div class="sec-head"><h2>출장 지역</h2><p>{"지역을 누르면 동별 아파트 단지 정보를 볼 수 있습니다." if site.get("_areas") else "밑줄이 있는 지역은 그 지역 시공 사례와 출장 정보를 따로 정리해 두었습니다." if ready else "아래 지역으로 출장합니다. 다른 지역도 전화로 문의해 주세요."}</p></div>
+  {area_block(site, regions, ready)}
 </div></section>
 <section class="band"><div class="wrap band-inner"><div><h2>사진 한 장이면 견적이 빨라요</h2><p>변기·수전·세면대 전체가 보이게 찍어 보내 주세요.</p></div>{cta_buttons(site, light=True)}</div></section>
 """
@@ -402,7 +409,7 @@ def service_page(site, s, regions, ready, cases, region_by, service_by) -> Page:
 <section class="sec"><div class="wrap narrow"><h2>자주 묻는 질문</h2><div class="faq">{faq}</div></div></section>
 {f'<section class="sec sec-tint"><div class="wrap"><h2>{e(s["name"])} 시공 사례</h2><div class="case-grid">{case_html}</div></div></section>' if case_html else ''}
 <section class="sec"><div class="wrap">
-  <h2>출장 지역</h2>{area_chips(regions, ready)}
+  <h2>출장 지역</h2>{area_block(site, regions, ready)}
   <div class="other-svc"><span>다른 서비스</span>{others}</div>
 </div></section>
 """
@@ -586,9 +593,13 @@ class Report:
     ready: list[dict] = field(default_factory=list)
     drafts: list[tuple[dict, list[str]]] = field(default_factory=list)
     similar: list[tuple[str, str, float]] = field(default_factory=list)
+    areas: object = None
 
 
-def render(site, regions, cases, *, now: datetime | None = None) -> tuple[dict[str, str], Report]:
+def render(site, regions, cases, *, now: datetime | None = None, areas: list[dict] | None = None) -> tuple[dict[str, str], Report]:
+    import area_pages
+    areas = areas or []
+    site = {**site, "_areas": areas}
     now = now or datetime.now(KST)
     today = now.date().isoformat()
     cases = sorted(cases, key=lambda c: (c["date"], c["slug"]), reverse=True)
@@ -612,6 +623,9 @@ def render(site, regions, cases, *, now: datetime | None = None) -> tuple[dict[s
     if cases:
         pages.append(cases_index(site, cases, region_by, service_by))
     pages += [case_page(site, c, region_by, service_by, ready) for c in cases]
+    if areas:
+        area_list, report.areas = area_pages.render_areas(sys.modules[__name__], site, areas)
+        pages += area_list
     pages.append(not_found(site))
 
     for a, b in combinations(region_main, 2):
@@ -661,6 +675,14 @@ def print_report(report: Report) -> None:
         print(f"  [생성] {r['full_name']}")
     for r, problems in report.drafts:
         print(f"  [대기] {r['full_name']}: 필요 → {', '.join(problems)}")
+    a = report.areas
+    if a:
+        print(f"\n공공데이터 지역 페이지: 시군구 {a.hubs}개 + 동 {a.dong_pages}개 "
+              f"(단지 {a.complexes}개, 준공·세대 정보 {a.with_basic}개)")
+        print(f"  단지 {__import__('area_pages').MIN_COMPLEXES}개 미만이라 제외한 동: {a.skipped_small}개, "
+              f"다른 동과 너무 비슷해 제외: {len(a.skipped_similar)}개")
+        if not a.with_basic:
+            print("  ※ 단지 기본정보 API 활용신청 후 fetch_areas.py 를 다시 실행하면 준공 연도·세대수가 채워집니다.")
     if report.similar:
         print(f"\n[경고] 본문이 너무 비슷한 지역 페이지 (기준 {MAX_SIMILARITY:.0%}):")
         for a, b, s in report.similar:
@@ -729,7 +751,8 @@ def main(argv: list[str] | None = None) -> int:
             if blockers:
                 print("배포 중단 — 예시 데이터가 남아 있습니다:\n - " + "\n - ".join(blockers), file=sys.stderr)
                 return 2
-        files, report = render(site, regions, cases)
+        import area_pages
+        files, report = render(site, regions, cases, areas=area_pages.load_areas(DATA))
         if report.similar and not args.allow_similar:
             print_report(report)
             print("\n빌드 중단: 지역 페이지 내용이 너무 비슷합니다. 소개글·현장 메모를 지역마다 다르게 써 주세요.", file=sys.stderr)

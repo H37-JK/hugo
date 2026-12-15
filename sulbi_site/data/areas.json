@@ -1,0 +1,275 @@
+[
+ {
+  "slug": "seoul-jongno-gu",
+  "code": "11110",
+  "sido": "서울특별시",
+  "name": "종로구",
+  "short": "종로구"
+ },
+ {
+  "slug": "seoul-jung-gu",
+  "code": "11140",
+  "sido": "서울특별시",
+  "name": "중구",
+  "short": "중구"
+ },
+ {
+  "slug": "seoul-yongsan-gu",
+  "code": "11170",
+  "sido": "서울특별시",
+  "name": "용산구",
+  "short": "용산구"
+ },
+ {
+  "slug": "seoul-seongdong-gu",
+  "code": "11200",
+  "sido": "서울특별시",
+  "name": "성동구",
+  "short": "성동구"
+ },
+ {
+  "slug": "seoul-gwangjin-gu",
+  "code": "11215",
+  "sido": "서울특별시",
+  "name": "광진구",
+  "short": "광진구"
+ },
+ {
+  "slug": "seoul-dongdaemun-gu",
+  "code": "11230",
+  "sido": "서울특별시",
+  "name": "동대문구",
+  "short": "동대문구"
+ },
+ {
+  "slug": "seoul-jungnang-gu",
+  "code": "11260",
+  "sido": "서울특별시",
+  "name": "중랑구",
+  "short": "중랑구"
+ },
+ {
+  "slug": "seoul-seongbuk-gu",
+  "code": "11290",
+  "sido": "서울특별시",
+  "name": "성북구",
+  "short": "성북구"
+ },
+ {
+  "slug": "seoul-gangbuk-gu",
+  "code": "11305",
+  "sido": "서울특별시",
+  "name": "강북구",
+  "short": "강북구"
+ },
+ {
+  "slug": "seoul-dobong-gu",
+  "code": "11320",
+  "sido": "서울특별시",
+  "name": "도봉구",
+  "short": "도봉구"
+ },
+ {
+  "slug": "seoul-nowon-gu",
+  "code": "11350",
+  "sido": "서울특별시",
+  "name": "노원구",
+  "short": "노원구"
+ },
+ {
+  "slug": "seoul-eunpyeong-gu",
+  "code": "11380",
+  "sido": "서울특별시",
+  "name": "은평구",
+  "short": "은평구"
+ },
+ {
+  "slug": "seoul-seodaemun-gu",
+  "code": "11410",
+  "sido": "서울특별시",
+  "name": "서대문구",
+  "short": "서대문구"
+ },
+ {
+  "slug": "seoul-mapo-gu",
+  "code": "11440",
+  "sido": "서울특별시",
+  "name": "마포구",
+  "short": "마포구"
+ },
+ {
+  "slug": "seoul-yangcheon-gu",
+  "code": "11470",
+  "sido": "서울특별시",
+  "name": "양천구",
+  "short": "양천구"
+ },
+ {
+  "slug": "seoul-gangseo-gu",
+  "code": "11500",
+  "sido": "서울특별시",
+  "name": "강서구",
+  "short": "강서구"
+ },
+ {
+  "slug": "seoul-guro-gu",
+  "code": "11530",
+  "sido": "서울특별시",
+  "name": "구로구",
+  "short": "구로구"
+ },
+ {
+  "slug": "seoul-geumcheon-gu",
+  "code": "11545",
+  "sido": "서울특별시",
+  "name": "금천구",
+  "short": "금천구"
+ },
+ {
+  "slug": "seoul-yeongdeungpo-gu",
+  "code": "11560",
+  "sido": "서울특별시",
+  "name": "영등포구",
+  "short": "영등포구"
+ },
+ {
+  "slug": "seoul-dongjak-gu",
+  "code": "11590",
+  "sido": "서울특별시",
+  "name": "동작구",
+  "short": "동작구"
+ },
+ {
+  "slug": "seoul-gwanak-gu",
+  "code": "11620",
+  "sido": "서울특별시",
+  "name": "관악구",
+  "short": "관악구"
+ },
+ {
+  "slug": "seoul-seocho-gu",
+  "code": "11650",
+  "sido": "서울특별시",
+  "name": "서초구",
+  "short": "서초구"
+ },
+ {
+  "slug": "seoul-gangnam-gu",
+  "code": "11680",
+  "sido": "서울특별시",
+  "name": "강남구",
+  "short": "강남구"
+ },
+ {
+  "slug": "seoul-songpa-gu",
+  "code": "11710",
+  "sido": "서울특별시",
+  "name": "송파구",
+  "short": "송파구"
+ },
+ {
+  "slug": "seoul-gangdong-gu",
+  "code": "11740",
+  "sido": "서울특별시",
+  "name": "강동구",
+  "short": "강동구"
+ },
+ {
+  "slug": "incheon-jemulpo-gu",
+  "code": "28125",
+  "sido": "인천광역시",
+  "name": "제물포구",
+  "short": "제물포구"
+ },
+ {
+  "slug": "incheon-yeongjong-gu",
+  "code": "28155",
+  "sido": "인천광역시",
+  "name": "영종구",
+  "short": "영종구"
+ },
+ {
+  "slug": "incheon-michuhol-gu",
+  "code": "28177",
+  "sido": "인천광역시",
+  "name": "미추홀구",
+  "short": "미추홀구"
+ },
+ {
+  "slug": "incheon-yeonsu-gu",
+  "code": "28185",
+  "sido": "인천광역시",
+  "name": "연수구",
+  "short": "연수구"
+ },
+ {
+  "slug": "incheon-namdong-gu",
+  "code": "28200",
+  "sido": "인천광역시",
+  "name": "남동구",
+  "short": "남동구"
+ },
+ {
+  "slug": "incheon-bupyeong-gu",
+  "code": "28237",
+  "sido": "인천광역시",
+  "name": "부평구",
+  "short": "부평구"
+ },
+ {
+  "slug": "incheon-gyeyang-gu",
+  "code": "28245",
+  "sido": "인천광역시",
+  "name": "계양구",
+  "short": "계양구"
+ },
+ {
+  "slug": "incheon-seohae-gu",
+  "code": "28275",
+  "sido": "인천광역시",
+  "name": "서해구",
+  "short": "서해구"
+ },
+ {
+  "slug": "incheon-geomdan-gu",
+  "code": "28290",
+  "sido": "인천광역시",
+  "name": "검단구",
+  "short": "검단구"
+ },
+ {
+  "slug": "paju",
+  "code": "41480",
+  "sido": "경기도",
+  "name": "파주시",
+  "short": "파주"
+ },
+ {
+  "slug": "goyang-deogyang-gu",
+  "code": "41281",
+  "sido": "경기도",
+  "name": "고양시 덕양구",
+  "short": "덕양구"
+ },
+ {
+  "slug": "goyang-ilsandong-gu",
+  "code": "41285",
+  "sido": "경기도",
+  "name": "고양시 일산동구",
+  "short": "일산동구"
+ },
+ {
+  "slug": "goyang-ilsanseo-gu",
+  "code": "41287",
+  "sido": "경기도",
+  "name": "고양시 일산서구",
+  "short": "일산서구"
+ },
+ {
+  "slug": "gimpo",
+  "code": "41570",
+  "sido": "경기도",
+  "name": "김포시",
+  "short": "김포"
+ }
+]

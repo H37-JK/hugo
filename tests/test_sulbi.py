@@ -117,5 +117,28 @@ class SulbiTest(unittest.TestCase):
         files, _ = build.render(self.site, [{**r} for r in self.regions], [], now=NOW)
         self.assertEqual(files["/rss.xml"].count("<item>"), len(self.site["services"]))
 
+    def area_fixture(self):
+        names = ["한빛", "푸른숲", "가람마을", "청솔", "은하수", "새솔", "다온", "미르", "누리", "솔빛"]
+        cx = [{"code": f"A{i}", "name": f"{n}아파트", "dong": "가동"} for i, n in enumerate(names)]
+        cx += [{"code": f"B{i}", "name": n, "dong": "나동"} for i, n in enumerate(["동백", "목련"])]
+        return [{"slug": "test-gu", "code": "00000", "sido": "서울특별시", "name": "시험구", "short": "시험구",
+                 "fetched": "2026-12-15", "complexes": cx}]
+
+    def test_area_pages_from_public_data(self):
+        files, report = build.render(self.site, self.regions, [], now=NOW, areas=self.area_fixture())
+        self.assertIn("/areas/", files)
+        self.assertIn("/areas/test-gu/", files)
+        self.assertIn("/areas/test-gu/ga-dong/", files)           # 단지 10개 → 페이지
+        self.assertNotIn("/areas/test-gu/na-dong/", files)        # 단지 2개 → 제외
+        self.assertIn("한빛아파트", files["/areas/test-gu/ga-dong/"])
+        self.assertIn("/areas/test-gu/ga-dong/", files["/sitemap.xml"])
+        self.assertEqual(report.areas.skipped_small, 1)
+
+    def test_romanized_slugs(self):
+        import roman
+        self.assertEqual(roman.slugify("신림동"), "sillim-dong")
+        self.assertEqual(roman.slugify("종로구"), "jongno-gu")
+        self.assertEqual(roman.slugify("문래동3가"), "mullae-dong-3-ga")
+
 if __name__ == "__main__":
     unittest.main()
