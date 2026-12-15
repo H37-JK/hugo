@@ -13,3 +13,7 @@ resources/
 .venv/
 venv/
 __pycache__/
+
+# IDE 설정 / 에디터 백업 파일
+.idea/
+*~
