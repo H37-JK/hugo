@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "paju-unjeong",
+    "group": "파주",
+    "name": "운정",
+    "full_name": "경기도 파주시 운정",
+    "example": true,
+    "intro": "운정신도시는 입주한 지 10년이 넘은 아파트가 늘면서 변기 물탱크 부속과 욕실 수전 교체 문의가 꾸준히 들어오는 지역입니다. 같은 단지 안에서도 입주 시기에 따라 변기 배수 거리와 세면대 형태가 달라서, 방문 전에 사진으로 제품을 먼저 맞춰 보고 출발합니다. 야당동, 목동동, 와동동 쪽은 오전 일정으로, 동패동과 상지석동 쪽은 오후 일정으로 묶어 이동 시간을 줄이고 있습니다.",
+    "travel": {
+      "time": "파주 사무실 기준 15~25분",
+      "fee": "운정 전 지역 출장비 없음 (예시 값 — 실제 기준으로 수정)",
+      "hours": "평일 09:00~19:00, 토요일 오전"
+    },
+    "local_notes": [
+      "입주 초기 단지는 욕실 2곳에 같은 모델 변기가 설치된 경우가 많아 두 곳을 함께 교체하는 문의가 많습니다.",
+      "주방 원홀 수전은 길게 빠지는 형태로 바꾸려는 경우가 많은데, 싱크대 아래 정수기 배관과 겹치는지 먼저 확인합니다.",
+      "공용 욕실 세면대는 반다리 형태가 많아 같은 형태로 교체하면 벽 고정 위치를 그대로 쓸 수 있습니다."
+    ],
+    "neighbors": ["paju-geumchon", "goyang-ilsanseo", "gimpo-hangang"]
+  },
+  {
+    "slug": "goyang-ilsanseo",
+    "group": "고양",
+    "name": "일산서구",
+    "full_name": "경기도 고양시 일산서구",
+    "example": true,
+    "intro": "일산서구는 1990년대 초 1기 신도시로 입주한 아파트가 많아 처음 설치된 변기와 세면대를 30년 가까이 쓰고 있는 집이 적지 않습니다. 이런 집은 도기 자체보다 벽 속 앵글 밸브와 연결 호스가 먼저 삭아 있는 경우가 많아, 교체할 때 밸브까지 함께 점검합니다. 주엽동, 대화동, 탄현동은 평일 오전과 오후 모두 방문하고 있습니다.",
+    "travel": {
+      "time": "파주 사무실 기준 25~35분",
+      "fee": "출장비 별도 (예시 값 — 실제 기준으로 수정)",
+      "hours": "평일 09:00~19:00"
+    },
+    "local_notes": [
+      "오래된 단지는 앵글 밸브가 부식되어 잠기지 않는 경우가 있어, 작업 전에 세대 메인 밸브 위치를 먼저 확인합니다.",
+      "욕실 리모델링 없이 변기와 세면대만 바꾸는 경우가 많아, 기존 타일 자국이 가려지는 크기의 제품을 함께 고릅니다.",
+      "벽수전은 벽 속 배관 간격이 표준과 조금씩 다른 경우가 있어 편심 연결구로 맞춥니다."
+    ],
+    "neighbors": ["goyang-ilsandong", "paju-unjeong"]
+  },
+  {"slug": "goyang-ilsandong", "group": "고양", "name": "일산동구", "full_name": "경기도 고양시 일산동구", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["goyang-ilsanseo", "goyang-deogyang"]},
+  {"slug": "goyang-deogyang", "group": "고양", "name": "덕양구", "full_name": "경기도 고양시 덕양구", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["goyang-ilsandong", "seoul-eunpyeong"]},
+  {"slug": "paju-geumchon", "group": "파주", "name": "금촌", "full_name": "경기도 파주시 금촌", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["paju-unjeong"]},
+  {"slug": "gimpo-hangang", "group": "김포", "name": "한강신도시", "full_name": "경기도 김포시 한강신도시 (장기·운양·구래·마산)", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["gimpo-saupungmu", "paju-unjeong"]},
+  {"slug": "gimpo-saupungmu", "group": "김포", "name": "사우·풍무", "full_name": "경기도 김포시 사우동·풍무동", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["gimpo-hangang", "incheon-seo", "seoul-gangseo"]},
+  {"slug": "incheon-seo", "group": "인천", "name": "서구", "full_name": "인천광역시 서구 (검단·청라 포함)", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["incheon-gyeyang", "gimpo-saupungmu"]},
+  {"slug": "incheon-gyeyang", "group": "인천", "name": "계양구", "full_name": "인천광역시 계양구", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["incheon-seo", "incheon-bupyeong"]},
+  {"slug": "incheon-bupyeong", "group": "인천", "name": "부평구", "full_name": "인천광역시 부평구", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["incheon-gyeyang"]},
+  {"slug": "seoul-eunpyeong", "group": "서울", "name": "은평구", "full_name": "서울특별시 은평구", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["seoul-seodaemun", "goyang-deogyang"]},
+  {"slug": "seoul-seodaemun", "group": "서울", "name": "서대문구", "full_name": "서울특별시 서대문구", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["seoul-eunpyeong", "seoul-mapo"]},
+  {"slug": "seoul-mapo", "group": "서울", "name": "마포구", "full_name": "서울특별시 마포구", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["seoul-seodaemun", "seoul-gangseo"]},
+  {"slug": "seoul-gangseo", "group": "서울", "name": "강서구", "full_name": "서울특별시 강서구", "intro": "", "travel": {}, "local_notes": [], "neighbors": ["seoul-mapo", "gimpo-saupungmu"]}
+]

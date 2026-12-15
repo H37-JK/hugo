@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;color:#222;background:#fafaf7}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px;border-bottom:1px solid #e5e5e0}
+header a.logo{font-weight:700;font-size:1.2rem;color:#5b3a1e;text-decoration:none}
+nav a{margin-left:16px;color:#555;text-decoration:none}
+nav a:hover{color:#5b3a1e}
+main{padding-top:32px;padding-bottom:48px}
+h1{font-size:1.8rem;line-height:1.35;margin:0 0 12px}
+h2{font-size:1.3rem;margin-top:36px}
+.meta{color:#888;font-size:.9rem}
+.card{background:#fff;border:1px solid #e5e5e0;border-radius:10px;padding:20px;margin:16px 0}
+.card a{color:#5b3a1e;font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #e5e5e0;padding:8px;text-align:left}
+footer{color:#888;font-size:.85rem;padding-top:24px;padding-bottom:40px;border-top:1px solid #e5e5e0}

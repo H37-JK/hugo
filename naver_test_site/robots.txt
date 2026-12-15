@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://der-871-bya.pages.dev/sitemap.xml
