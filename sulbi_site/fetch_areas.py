@@ -41,6 +41,10 @@ class NotRegistered(Exception):
     """이 API에 활용신청이 안 된 키."""
 
 
+class QuotaExceeded(Exception):
+    """오늘 호출 한도(개발계정 5,000건)를 다 씀."""
+
+
 def call(url: str, key: str, **params) -> dict:
     query = urllib.parse.urlencode({"serviceKey": key, "_type": "json", **params})
     last = None
@@ -50,6 +54,8 @@ def call(url: str, key: str, **params) -> dict:
                 text = r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as ex:
             text = ex.read().decode("utf-8", "replace")
+            if "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR" in text:
+                raise QuotaExceeded(url) from None
             if ex.code in (401, 403) or "NOT_REGISTERED" in text or "ACCESS_DENIED" in text:
                 raise NotRegistered(url) from None
             last = f"HTTP {ex.code}"
@@ -59,6 +65,8 @@ def call(url: str, key: str, **params) -> dict:
             last = ex
             time.sleep(1.5 * (attempt + 1))
             continue
+        if "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR" in text:
+            raise QuotaExceeded(url)
         if "SERVICE_KEY_IS_NOT_REGISTERED" in text or "SERVICE_ACCESS_DENIED" in text:
             raise NotRegistered(url)
         try:
@@ -134,6 +142,11 @@ def fetch_area(key: str, area: dict, basic_ok: list[bool]) -> dict:
             except NotRegistered:
                 basic_ok[0] = False
                 print("  ! 단지 기본정보 API 활용신청이 안 되어 있어 목록만 저장합니다.")
+            except QuotaExceeded:
+                basic_ok[0] = False
+                print("  ! 오늘 기본정보 호출 한도를 다 썼습니다. 내일 다시 실행하면 이어서 받습니다.")
+            except RuntimeError as ex:
+                print(f"  ! {c['name']} 기본정보 실패, 다음 실행 때 다시 시도: {ex}")
         complexes.append(c)
 
     complexes.sort(key=lambda c: (c["dong"], c["name"]))
