@@ -156,8 +156,9 @@ def services_block(b, site: dict) -> str:
     return f'<div class="other-svc">{svc}</div>'
 
 
-def dong_page(b, site, area, dong, complexes, slug, links_html):
+def dong_page(b, site, area, dong, complexes, slug, links_html, dong_cases=(), service_by=None):
     e = b.e
+    case_html = "".join(b.case_card(c, {}, service_by) for c in dong_cases) if dong_cases else ""
     place = f'{area["short"]} {dong}'
     full = f'{area["sido"]} {area["name"]} {dong}'
     path = f'/areas/{area["slug"]}/{slug}/'
@@ -175,6 +176,7 @@ def dong_page(b, site, area, dong, complexes, slug, links_html):
   <p class="lead">{e(stats_sentence(dong, complexes))}</p>
   {b.cta_buttons(site)}
 </div></section>
+{f'<section class="sec sec-tint"><div class="wrap"><h2>{e(dong)} 시공 사례</h2><div class="case-grid">{case_html}</div></div></section>' if case_html else ''}
 {content}
 <section class="sec"><div class="wrap narrow">
   <h2>서비스별 안내</h2>{services_block(b, site)}
@@ -264,7 +266,7 @@ def area_nav(b, areas) -> str:
         + "</div></div>" for sido, items in groups.items()) + "</div>"
 
 
-def render_areas(b, site, areas) -> tuple[list, AreaReport]:
+def render_areas(b, site, areas, cases=(), service_by=None) -> tuple[list, AreaReport]:
     """b = build 모듈 (Page, e, icon, breadcrumb, cta_buttons, jsonld, text_of, shingles)."""
     report = AreaReport()
     pages = []
@@ -278,15 +280,22 @@ def render_areas(b, site, areas) -> tuple[list, AreaReport]:
         plan.append((area, dongs, slugs))
 
     # 1차: 동 페이지 후보를 만들고 단지가 많은 동부터 유사도 검사로 채택
+    published: dict[str, set[str]] = defaultdict(set)
+    case_by: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for c in cases:
+        if c.get("_area"):
+            case_by[(c["_area"], c["_dong"])].append(c)
+            published[c["_area"]].add(c["_dong"])      # 실제 시공 사례가 있는 동은 항상 페이지를 만듭니다
     candidates = []
     for area, dongs, slugs in plan:
         for d, cs in dongs.items():
+            if d in published[area["slug"]]:
+                continue
             if len(cs) < MIN_COMPLEXES:
                 report.skipped_small += 1
                 continue
             _, content = dong_page(b, site, area, d, cs, slugs[d], "")
             candidates.append((len(cs), area["slug"], d, b.shingles(b.text_of(content))))
-    published: dict[str, set[str]] = defaultdict(set)
     for _, area_slug, d, sh in sorted(candidates, key=lambda x: -x[0]):
         worst = max(((name, len(sh & o) / len(sh | o)) for name, o in accepted if sh | o), key=lambda x: x[1],
                     default=(None, 0.0))
@@ -302,7 +311,7 @@ def render_areas(b, site, areas) -> tuple[list, AreaReport]:
         for d in sorted(pub):
             links = "".join(f'<a class="area area-link" href="/areas/{area["slug"]}/{slugs[o]}/">{b.e(o)}</a>'
                             for o in sorted(pub) if o != d)
-            page, _ = dong_page(b, site, area, d, dongs[d], slugs[d], links)
+            page, _ = dong_page(b, site, area, d, dongs[d], slugs[d], links, case_by.get((area["slug"], d), ()), service_by)
             pages.append(page)
             report.dong_pages += 1
         pages.append(hub_page(b, site, area, dongs, slugs, pub))

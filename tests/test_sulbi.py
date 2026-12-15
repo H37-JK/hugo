@@ -100,14 +100,24 @@ class SulbiTest(unittest.TestCase):
         self.assertNotIn("404", files["/sitemap.xml"])
 
 
-    def test_real_data_is_deployable_without_cases(self):
+    def test_real_data_is_deployable(self):
+        import area_pages
         site, regions, cases = build.load_data()
         self.assertEqual(build.deploy_blockers(site, regions, cases), [])
-        files, report = build.render(site, regions, cases, now=NOW)
-        self.assertEqual(report.ready, [])
+        files, report = build.render(site, regions, cases, now=NOW, areas=area_pages.load_areas(build.DATA))
+        self.assertEqual(report.similar, [])
+        for c in cases:     # 실제 사례는 사례 목록·사이트맵·연결된 동 페이지에 모두 나와야 함
+            path = f'/cases/{c["slug"]}/'
+            self.assertIn(path, files)
+            self.assertIn(path, files["/cases/"])
+            self.assertIn(path, files["/sitemap.xml"])
+            if c.get("area"):
+                self.assertIn(path, files[f'/areas/{c["area"]}/'])
+
+    def test_case_links_hidden_when_no_cases(self):
+        files, _ = build.render(self.site, self.regions, [], now=NOW)
         self.assertNotIn("/cases/", files)
         self.assertNotIn('href="/cases/"', files["/"])
-        self.assertNotIn("/cases/", files["/sitemap.xml"])
 
     def test_no_price_table(self):
         files, _ = self.render()
@@ -139,6 +149,18 @@ class SulbiTest(unittest.TestCase):
         self.assertEqual(roman.slugify("신림동"), "sillim-dong")
         self.assertEqual(roman.slugify("종로구"), "jongno-gu")
         self.assertEqual(roman.slugify("문래동3가"), "mullae-dong-3-ga")
+
+    def test_case_linked_to_area_dong_page(self):
+        areas = self.area_fixture()
+        case = {"slug": "2026-12-14-na-toilet", "area": "test-gu/na-dong", "service": "toilet", "date": "2026-12-14",
+                "title": "시험구 나동 변기 교체", "summary": "요약", "problem": "누수", "work": "교체",
+                "photos": ["work_sulbi/19.jpg"]}
+        build.validate(self.site, self.regions, [case])
+        files, _ = build.render(self.site, self.regions, [case], now=NOW, areas=areas)
+        # 단지 2개라 원래는 페이지가 없는 동이지만, 실제 사례가 있으면 페이지가 생기고 사례가 연결됩니다
+        self.assertIn("/areas/test-gu/na-dong/", files)
+        self.assertIn("/cases/2026-12-14-na-toilet/", files["/areas/test-gu/na-dong/"])
+        self.assertIn('href="/areas/test-gu/na-dong/"', files["/cases/2026-12-14-na-toilet/"])
 
 if __name__ == "__main__":
     unittest.main()

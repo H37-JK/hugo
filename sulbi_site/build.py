@@ -84,7 +84,10 @@ def validate(site: dict, regions: list[dict], cases: list[dict], images: Path = 
         if slug in case_slugs:
             errors.append(f"사례 slug 중복: {slug}")
         case_slugs.add(slug)
-        if c.get("region") not in region_slugs:
+        if c.get("area"):
+            if not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", c["area"]):
+                errors.append(f"{slug}: area 는 '시군구slug/동slug' 형식 (예: paju/dongpae-dong)")
+        elif c.get("region") not in region_slugs:
             errors.append(f"{slug}: 없는 지역 {c.get('region')}")
         if c.get("service") not in services:
             errors.append(f"{slug}: 없는 서비스 {c.get('service')}")
@@ -212,10 +215,11 @@ def cta_buttons(site: dict, light: bool = False) -> str:
 
 
 def case_card(c: dict, regions: dict, services: dict) -> str:
-    r, s = regions[c["region"]], services[c["service"]]
+    s = services[c["service"]]
+    place = c.get("_place") or f'{regions[c["region"]]["group"]} {regions[c["region"]]["name"]}'
     return (f'<a class="case-card" href="/cases/{c["slug"]}/">'
             f'<div class="case-thumb">{img(c["photos"][0], c["title"])}<span class="chip chip-on-img">{e(s["name"])}</span></div>'
-            f'<div class="case-body"><div class="case-meta">{icon("pin", "ico-sm")}{e(r["group"])} {e(r["name"])} · {e(c["date"])}</div>'
+            f'<div class="case-body"><div class="case-meta">{icon("pin", "ico-sm")}{e(place)} · {e(c["date"])}</div>'
             f'<h3>{e(c["title"])}</h3><p>{e(c["summary"])}</p></div></a>')
 
 
@@ -468,9 +472,9 @@ def region_page(site, r, r_cases, regions, ready, region_by, service_by) -> tupl
 
 
 def case_page(site, c, region_by, service_by, ready) -> Page:
-    r, s = region_by[c["region"]], service_by[c["service"]]
-    region_name = f'{r["group"]} {r["name"]}'
-    region_link = (f'<a href="/areas/{r["slug"]}/">{e(region_name)}</a>' if r["slug"] in ready else e(region_name))
+    s = service_by[c["service"]]
+    region_name = c["_place"]
+    region_link = f'<a href="{c["_place_href"]}">{e(region_name)}</a>' if c.get("_place_href") else e(region_name)
     photos = c["photos"]
     rows = [("현장", c.get("place")), ("상태", c["problem"]), ("작업 내용", c["work"]),
             ("사용 제품", c.get("product")), ("작업 시간", c.get("duration")), ("비용", c.get("cost"))]
@@ -605,13 +609,16 @@ def render(site, regions, cases, *, now: datetime | None = None, areas: list[dic
     cases = sorted(cases, key=lambda c: (c["date"], c["slug"]), reverse=True)
     region_by = {r["slug"]: r for r in regions}
     service_by = {s["slug"]: s for s in site["services"]}
-    by_region = {r["slug"]: [c for c in cases if c["region"] == r["slug"]] for r in regions}
+    by_region = {r["slug"]: [c for c in cases if c.get("region") == r["slug"]] for r in regions}
 
     report = Report()
     for r in regions:
         problems = region_problems(r, by_region[r["slug"]])
         (report.drafts.append((r, problems)) if problems else report.ready.append(r))
     ready = {r["slug"] for r in report.ready}
+    cases = [place_case(c, region_by, ready, areas) for c in cases]
+    for r in regions:
+        by_region[r["slug"]] = [c for c in cases if c.get("region") == r["slug"]]
 
     pages = [home_page(site, regions, ready, cases, region_by, service_by)]
     pages += [service_page(site, s, regions, ready, cases, region_by, service_by) for s in site["services"]]
@@ -624,7 +631,7 @@ def render(site, regions, cases, *, now: datetime | None = None, areas: list[dic
         pages.append(cases_index(site, cases, region_by, service_by))
     pages += [case_page(site, c, region_by, service_by, ready) for c in cases]
     if areas:
-        area_list, report.areas = area_pages.render_areas(sys.modules[__name__], site, areas)
+        area_list, report.areas = area_pages.render_areas(sys.modules[__name__], site, areas, cases, service_by)
         pages += area_list
     pages.append(not_found(site))
 
@@ -642,6 +649,26 @@ def render(site, regions, cases, *, now: datetime | None = None, areas: list[dic
         files["/_worker.js"] = WORKER % json.dumps(site["naver_verification"])
     report.pages = len(pages) - 1
     return files, report
+
+
+def place_case(c: dict, region_by: dict, ready: set[str], areas: list[dict]) -> dict:
+    """사례에 지역 이름(_place)과 링크(_place_href)를 붙입니다. area(공공데이터 동 페이지)가 있으면 그쪽을 씁니다."""
+    import area_pages
+    c = dict(c)
+    if c.get("area"):
+        sg, _, dslug = c["area"].partition("/")
+        area = next((a for a in areas if a["slug"] == sg), None)
+        if area is None:
+            raise ValueError(f'{c["slug"]}: 없는 시군구 {sg} (data/areas.json 확인)')
+        slugs = area_pages.dong_slugs(list(area_pages.group_dongs(area)))
+        dong = next((d for d, s in slugs.items() if s == dslug), None)
+        if dong is None:
+            raise ValueError(f'{c["slug"]}: {area["name"]}에 없는 동 {dslug}')
+        c.update(_place=f'{area["short"]} {dong}', _place_href=f'/areas/{sg}/{dslug}/', _area=sg, _dong=dong)
+    else:
+        r = region_by[c["region"]]
+        c.update(_place=f'{r["group"]} {r["name"]}', _place_href=f'/areas/{r["slug"]}/' if r["slug"] in ready else None)
+    return c
 
 
 def write_output(files: dict[str, str], site, cases, output: Path = OUTPUT) -> None:

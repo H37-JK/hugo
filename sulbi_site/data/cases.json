@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "slug": "2026-12-14-dongpae-toilet",
+    "area": "paju/dongpae-dong",
+    "service": "toilet",
+    "date": "2026-12-14",
+    "place": "운정신도시아이파크",
+    "title": "파주 동패동 운정신도시아이파크 변기 교체",
+    "summary": "변기 밑으로 물이 새서 기존 변기를 철거하고 새 변기로 교체했습니다.",
+    "problem": "변기 밑으로 물이 새고 있었습니다.",
+    "work": "기존 변기를 철거하고 새 변기를 설치했습니다.",
+    "photos": [
+      "work_sulbi/20.jpg",
+      "work_sulbi/29.jpg",
+      "work_sulbi/19.jpg"
+    ]
+  }
+]
