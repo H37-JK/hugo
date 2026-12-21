@@ -11,7 +11,7 @@ OUT = ROOT.parent / "public_maroo"
 BASE = "https://maro.woorisulbie.org"
 NAME = "마루 식물 노트"
 DESC = "집 안에서 키우는 식물을 오래 건강하게 돌보는 방법을 정리한 노트입니다. 물 주기, 빛, 흙, 분갈이처럼 기본부터 차근차근 다룹니다."
-NAVER_FILES = ["naverd27de5f7ea6221a795cabbab3b0905e1.html"]
+NAVER_FILES = ["naver154ede3b4ca1956bd739ffab5dbf6b81.html"]
 PROJECT = "maro"
 KST = timezone(timedelta(hours=9))
 
