@@ -1,7 +1,8 @@
 :root{
-  --ink:#0f1f2e;--ink-2:#3d4f60;--muted:#6b7b8a;--line:#e3e9ef;
-  --bg:#ffffff;--tint:#f3f7fa;--brand:#0b6bcb;--brand-d:#0a4f96;--brand-l:#e6f1fc;
-  --call:#0b6bcb;--kakao:#fee500;--radius:14px;--shadow:0 6px 24px rgba(15,31,46,.08);
+  --ink:#1b1f1e;--ink-2:#3f4846;--muted:#6d7775;--line:#e2e6e4;
+  --bg:#ffffff;--tint:#f4f6f2;--brand:#0f766e;--brand-d:#0b524c;--brand-l:#e3f3f0;
+  --call:#ea580c;--kakao:#fee500;--radius:8px;--shadow:0 10px 30px rgba(20,30,28,.10);
+  --dark:#13201e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -213,3 +214,36 @@ p{margin:0 0 10px}
 .eras b{color:var(--brand-d)}
 .eras p{margin:.3em 0 0;color:var(--muted)}
 .area small{color:var(--muted);font-size:.75em;margin-left:2px}
+
+/* ── 테마: 다크 헤더·다크 히어로·오렌지 전화 버튼 ── */
+.top{background:var(--dark);border-bottom:0}
+.logo b{color:#fff}
+.logo small{color:#9fb3ae}
+.logo-mark{background:var(--call)}
+.menu a{color:#d5e0dd}
+.menu a:hover{color:#fff}
+.top-call{border-radius:6px}
+.btn{border-radius:6px}
+.hero{background:var(--dark) radial-gradient(circle at 85% 20%,rgba(15,118,110,.45),transparent 55%);color:#fff;padding:64px 0 56px}
+.hero .eyebrow{background:rgba(255,255,255,.1);color:#7fd8cc;border:1px solid rgba(127,216,204,.35)}
+.hero h1 em{color:#5eead4}
+.hero .lead{color:#c9d6d3}
+.hero .btn-light{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.hp{border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.08),var(--shadow)}
+.trust{background:var(--tint);border:0}
+.trust-item .ico{color:var(--call)}
+.sec-head h2,.page-hero h1{position:relative;padding-left:14px}
+.sec-head h2::before,.page-hero h1::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:2px;background:var(--call)}
+.svc-card,.case-card{border-radius:var(--radius);border-top:4px solid var(--brand)}
+.svc-card:hover,.case-card:hover{border-top-color:var(--call)}
+.svc-ico{border-radius:6px}
+.chip{border-radius:4px}
+.flow li{border-left:4px solid var(--brand)}
+.flow li span{background:var(--brand);color:#fff;border-radius:6px}
+.steps li span{border-radius:6px;background:var(--call)}
+.page-hero{background:var(--tint);border-bottom:0}
+.band{background:var(--dark)}
+.band .btn-call{background:var(--call)}
+.area,.mini-svc,.area-link{border-radius:6px}
+.faq details,.signs li,.steps li,.info-cards div,.table-wrap,.case-detail,.eras li,.area-group{border-radius:var(--radius)}
+.foot{background:#0d1615}

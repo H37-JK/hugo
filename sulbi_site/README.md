@@ -104,3 +104,7 @@ python sulbi_site/build.py --deploy       # 빌드·배포·실제 주소 확인
 - 단지 기본정보 API(https://www.data.go.kr/data/15058453/openapi.do) 활용신청이 필요합니다. 개발계정은 하루 5,000건이라
   처음엔 이틀에 걸쳐 받으며, 받은 값은 `data/areas/*.json`에 저장돼 다시 호출하지 않습니다.
 - 새 시군구 추가: `python sulbi_site/fetch_areas.py --sido 41` 로 코드를 확인한 뒤 `data/areas.json`에 한 줄 추가.
+
+## 도메인 이사 (2026-12-21)
+- 사이트 주소: https://woorisulbie.org (Cloudflare Pages 프로젝트 `woori`). `python sulbi_site/build.py --deploy`가 여기로 배포합니다.
+- 옛 주소 pagedev-33r.pages.dev(프로젝트 `pagedev`)는 `old_domain_redirect/_worker.js`로 모든 경로를 새 도메인에 301로 넘깁니다. 옛 네이버 소유확인 파일만 그대로 200으로 응답합니다.

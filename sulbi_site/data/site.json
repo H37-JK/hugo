@@ -3,12 +3,11 @@
   "tagline": "변기·수전·세면대 교체 전문",
   "phone": "010-4909-6763",
   "kakao": "",
-  "base_url": "https://pagedev-33r.pages.dev",
-  "cf_project": "pagedev",
+  "base_url": "https://woorisulbie.org",
+  "cf_project": "woori",
   "published": "2026-12-15",
   "naver_verification": [
-    "naver1d53e9c68192612166b284b5a69c64df.html",
-    "naver0e9638fd0630ae3590216adf6e1d80c4.html"
+    "navercd403a23dfd5dd8966d31b6b7d393d27.html"
   ],
   "business": {
     "owner": "",
@@ -166,6 +165,5 @@
         ]
       ]
     }
-  ],
-  "naver_meta": "a59d62b9a2146c587d78dc0c674d6ab15048a333"
+  ]
 }
