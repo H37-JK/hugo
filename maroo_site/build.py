@@ -1,18 +1,18 @@
-"""maroo.woorisulbie.org 용 정적 사이트 생성기 (실내 식물 돌보기 노트).
+"""maro.woorisulbie.org 용 정적 사이트 생성기 (실내 식물 돌보기 노트).
 
 python maroo_site/build.py           → public_maroo 생성
-python maroo_site/build.py --deploy  → Cloudflare Pages 'maroo' 프로젝트로 배포
+python maroo_site/build.py --deploy  → Cloudflare Pages 'maro' 프로젝트로 배포
 """
 import html, json, pathlib, shutil, subprocess, sys
 from datetime import datetime, timezone, timedelta
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT.parent / "public_maroo"
-BASE = "https://maroo.woorisulbie.org"
+BASE = "https://maro.woorisulbie.org"
 NAME = "마루 식물 노트"
 DESC = "집 안에서 키우는 식물을 오래 건강하게 돌보는 방법을 정리한 노트입니다. 물 주기, 빛, 흙, 분갈이처럼 기본부터 차근차근 다룹니다."
 NAVER_FILES = ["naverd27de5f7ea6221a795cabbab3b0905e1.html"]
-PROJECT = "maroo"
+PROJECT = "maro"
 KST = timezone(timedelta(hours=9))
 
 POSTS = json.loads((ROOT / "posts.json").read_text(encoding="utf-8"))
