@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:#10283a;background:linear-gradient(180deg,#e0f2fe 0,#f8fbfd 280px);line-height:1.75;word-break:keep-all}
+a{color:#0369a1}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{background:#0c4a6e}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:800;text-decoration:none;color:#fff;font-size:18px}
+nav a{margin-left:18px;text-decoration:none;color:#bae6fd;font-weight:600}
+nav a:hover{color:#fff}
+main{padding:32px 20px 48px}
+.hero{padding:8px 0 20px}
+.hero h1{margin:0 0 8px;font-size:30px;color:#0c4a6e}
+.hero p{margin:0 0 24px;color:#35546b}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card a{display:block;height:100%;background:#fff;border-radius:18px;padding:20px 22px;text-decoration:none;color:inherit;box-shadow:0 4px 18px rgba(12,74,110,.08);border-bottom:4px solid #38bdf8;transition:transform .15s}
+.card a:hover{transform:translateY(-3px)}
+.card strong{display:block;font-size:18px;margin:6px 0;line-height:1.45}
+.card span:last-child{color:#4b6477;font-size:15px}
+.meta{display:inline-block;color:#0369a1;font-size:12px;font-weight:700;background:#e0f2fe;padding:2px 10px;border-radius:999px}
+article{background:#fff;border-radius:18px;padding:24px 28px 28px;box-shadow:0 4px 18px rgba(12,74,110,.06)}
+article h1{font-size:26px;line-height:1.4;margin:10px 0 10px;color:#0c4a6e}
+article h2{font-size:19px;margin:30px 0 8px;padding-left:12px;border-left:4px solid #38bdf8}
+.lead{font-size:17px;color:#35546b}
+.more{margin-top:36px;border-top:1px dashed #bae6fd}
+.foot{color:#5b7486;font-size:13px;padding:24px 20px 40px}
+@media (max-width:640px){.cards{grid-template-columns:1fr}article{padding:20px}}
